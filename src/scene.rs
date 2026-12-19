@@ -307,8 +307,8 @@ fn office_desk(m: &mut Mesh, index: usize) {
     monitor(m, 0.0);
     keyboard(m);
     let chair_color = match index {
-        6 | 7 | 8 | 9 => 0x3b4856,
-        3 | 4 | 5 => 0x4b464a,
+        6..=9 => 0x3b4856,
+        3..=5 => 0x4b464a,
         _ => [0x4c5868, 0x5c5048, 0x485658][index % 3],
     };
     m.at(vec3(0.0, 0.0, -0.78), 0.0, |m| chair(m, hex(chair_color)));
