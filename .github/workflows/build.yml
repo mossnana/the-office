@@ -1,0 +1,29 @@
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - if: runner.os == 'macOS'
+        run: |
+          scripts/package-macos.sh
+          ditto -c -k --keepParent "dist/Paper Office.app" paper-office-macos.zip
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cargo build --locked --release
+          Compress-Archive target/release/paper-office.exe, target/release/paper-office-hook.exe paper-office-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-office-${{ matrix.os }}
+          path: paper-office-*.zip

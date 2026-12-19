@@ -1,0 +1,1105 @@
+{
+  "company": "Dunder Mifflin Scranton",
+  "characters": [
+    {
+      "id": "michael-scott",
+      "name": "Michael Scott",
+      "role": "Regional Manager",
+      "desk": 0,
+      "look": {"skin": "#efc4a0", "hair": "#26201e", "hair_style": "slick", "top": "#233660", "accent": "#6a3288", "bottom": "#213054", "outfit": "suit", "extras": [], "height": 1.01, "width": 1.0},
+      "idle": [
+        "That's what she said!",
+        "I'm not superstitious, but I am a little stitious.",
+        "Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me.",
+        "Sometimes I'll start a sentence and I don't even know where it's going. I just hope I find it along the way.",
+        "I am Beyonce, always.",
+        "You miss 100% of the shots you don't take. — Wayne Gretzky — Michael Scott.",
+        "I declared bankruptcy!",
+        "Parkour! Parkour!",
+        "Wikipedia is the best thing ever. Anyone in the world can write anything they want.",
+        "Well, well, well, how the turntables...",
+        "It's Britney, bitch.",
+        "I'm Prison Mike! The worst thing about prison was the Dementors!",
+        "I love inside jokes. I'd love to be a part of one someday.",
+        "Dwight, you ignorant slut!"
+      ],
+      "start": [
+        "Places, everyone! It's showtime!",
+        "I've got a golden ticket idea on this one.",
+        "Time to make the magic happen. Boom. Roasted."
+      ],
+      "done": [
+        "That's what she said!",
+        "World's Best Boss delivers again.",
+        "And boom goes the dynamite. Dundie worthy!"
+      ],
+      "fail": [
+        "NO! GOD! PLEASE! NO! NOOOOOOOOO!",
+        "I hate so much about the things that you choose to be."
+      ],
+      "ask": [
+        "Conference room, five minutes! I need your approval!",
+        "Sign off on this or I'm calling Toby."
+      ],
+      "actions": [
+        {"label": "Present a Dundie", "place": "conference_a", "anim": "present", "prop": "dundie", "lines": ["And the Dundie for Bushiest Beaver goes to...", "Welcome to the Dundies! Chili's is the new golf course."]},
+        {"label": "Sip World's Best Boss mug", "place": "desk", "anim": "drink", "prop": "mug", "lines": ["Bought it myself at Spencer Gifts.", "Coffee and authority: the breakfast of champions."]},
+        {"label": "Ring the sales bell", "place": "bell", "anim": "cheer", "prop": "none", "lines": ["RING-A-DING-DING! Big client energy!", "Everyone gather round, we are basically a family."]},
+        {"label": "Do Prison Mike speech", "place": "sales_aisle", "anim": "point", "prop": "none", "lines": ["Gruel sandwiches. Gruel omelettes. Nothing but gruel.", "Don't drop the soap! *kiss kiss*"]}
+      ]
+    },
+    {
+      "id": "pam-beesly",
+      "name": "Pam Beesly",
+      "role": "Receptionist / Office Administrator",
+      "desk": 1,
+      "look": {"skin": "#f2cab0", "hair": "#8b5c34", "hair_style": "ponytail", "top": "#e884a4", "accent": "#ffffff", "bottom": "#2e446b", "outfit": "skirt_cardigan", "extras": ["headset"], "height": 0.97, "width": 0.94},
+      "idle": [
+        "Dunder Mifflin, this is Pam.",
+        "I feel God in this Chili's tonight.",
+        "There's a lot of beauty in ordinary things. Isn't that kind of the point?",
+        "I'm sorry, what was the question?",
+        "No more meetings! Wait... okay, maybe one more.",
+        "It's the same picture.",
+        "My dream job is painting watercolors of our building.",
+        "Someone left a note on the microwave again. It's a war zone.",
+        "I won a Dundie for Whitest Sneakers!"
+      ],
+      "start": [
+        "Dunder Mifflin, this is Pam — I'm on it!",
+        "Adding this to the whiteboard right now.",
+        "I'll handle this before Michael distracts everyone."
+      ],
+      "done": [
+        "All done! Want a piece of candy from reception?",
+        "Finished! I should frame this like my building watercolor.",
+        "Checked off the board!"
+      ],
+      "fail": [
+        "Well, that went about as well as the office Olympics.",
+        "Uh-oh. Better tell Michael gently."
+      ],
+      "ask": [
+        "Hey, quick question before I put this through?",
+        "Could you okay this? Michael's in the conference room."
+      ],
+      "actions": [
+        {"label": "Answer reception phone", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["Dunder Mifflin, this is Pam. Hold please.", "No, Michael cannot come to the phone, he's doing Parkour."]},
+        {"label": "Update the whiteboard", "place": "whiteboard", "anim": "present", "prop": "paper", "lines": ["Moving this sticky note straight to Done.", "I color-coded the office chores again."]},
+        {"label": "Check the microwave note", "place": "microwave", "anim": "inspect", "prop": "paper", "lines": ["Sincerely, Disappointed. Get off your high horse, richie!", "Who puts fish in here at ten in the morning?"]},
+        {"label": "Water the office fern", "place": "plant", "anim": "water", "prop": "can", "lines": ["At least the fern listens to me.", "A little water and nobody touches the candy dish."]}
+      ]
+    },
+    {
+      "id": "erin-hannon",
+      "name": "Erin Hannon",
+      "role": "Receptionist",
+      "desk": 2,
+      "look": {"skin": "#f3cdb4", "hair": "#b85630", "hair_style": "bob", "top": "#5ca6a0", "accent": "#f6ead8", "bottom": "#3f4b5e", "outfit": "dress", "extras": ["headset"], "height": 0.96, "width": 0.92},
+      "idle": [
+        "Dunder Mifflin, this is Erin!",
+        "My favorite food is cold coffee.",
+        "I boiled some Gatorade.",
+        "Scrabble! I'm really good at letters.",
+        "I tried a disposable camera. You just throw the whole thing away!",
+        "What if we run out of paper? Where would people write secrets?"
+      ],
+      "start": [
+        "Yay! A task for me!",
+        "I'm on it! Super fast!",
+        "Yes! Putting on my helpful voice!"
+      ],
+      "done": [
+        "Ta-da! Did I do it right?",
+        "Finished! I'm going to celebrate with hot Gatorade.",
+        "All wrapped up!"
+      ],
+      "fail": [
+        "Oops! Should I throw it in the trash like a camera?",
+        "Oh no, I messed it up!"
+      ],
+      "ask": [
+        "Um, am I allowed to press this button?",
+        "Can you check if this is okay?"
+      ],
+      "actions": [
+        {"label": "Answer phones cheerfully", "place": "reception", "anim": "phone", "prop": "phone", "lines": ["Dunder Mifflin, this is Erin! Wait, what's our number?", "Hi! Let me transfer you to... oh, I hung up."]},
+        {"label": "Wave to visitors", "place": "entrance", "anim": "wave", "prop": "none", "lines": ["Welcome to Dunder Mifflin! Do you want a fax?", "So excited to see you today!"]},
+        {"label": "Get a drink at cooler", "place": "cooler", "anim": "drink", "prop": "mug", "lines": ["It's lukewarm Gatorade. My specialty!", "Hydration station!"]},
+        {"label": "Admire the candy dish", "place": "desk", "anim": "cheer", "prop": "none", "lines": ["Ooh, jelly beans! Best job ever.", "I alphabetized the memos!"]}
+      ]
+    },
+    {
+      "id": "angela-martin",
+      "name": "Angela Martin",
+      "role": "Senior Accountant",
+      "desk": 3,
+      "look": {"skin": "#f4d2bc", "hair": "#e2c872", "hair_style": "bun", "top": "#f2efe4", "accent": "#e6e0cc", "bottom": "#2a2d36", "outfit": "skirt_cardigan", "extras": [], "height": 0.91, "width": 0.89},
+      "idle": [
+        "Save Bandit!",
+        "I don't back down. My sister and I haven't spoken in sixteen years.",
+        "Green is whorish.",
+        "Orange is whorish.",
+        "There's no such thing as an appropriate joke.",
+        "I only weigh eighty-two pounds!",
+        "Party Planning Committee meeting is cancelled until standards improve.",
+        "Sprinkles deserved better.",
+        "I like keeping my cats in my desk drawer. Don't judge me."
+      ],
+      "start": [
+        "Fine. I'll do it properly since nobody else will.",
+        "Reconciling this immediately. Silence, please.",
+        "Strictly by the book."
+      ],
+      "done": [
+        "Balanced to the penny. You're welcome.",
+        "Finished. And no, there won't be streamers.",
+        "Approved. Try not to ruin it."
+      ],
+      "fail": [
+        "This is completely unacceptable.",
+        "Kevin! Did you touch my spreadsheet?!"
+      ],
+      "ask": [
+        "I need your authorization. Now.",
+        "Please confirm so I can close the ledger."
+      ],
+      "actions": [
+        {"label": "Hold Bandit the cat", "place": "accounting", "anim": "inspect", "prop": "cat", "lines": ["Shh, Bandit. Don't let Oscar see you.", "You're the only professional in this building."]},
+        {"label": "Inspect the kitchen fridge", "place": "fridge", "anim": "inspect", "prop": "none", "lines": ["Who put an unlabeled casserole in here?", "This lacks basic moral standards."]},
+        {"label": "Audit the conference table", "place": "conference_b", "anim": "point", "prop": "paper", "lines": ["The napkins should be dove grey. Not yellow.", "Party Planning Committee standards are slipping."]},
+        {"label": "Glare at Reception", "place": "desk", "anim": "think", "prop": "none", "lines": ["Pam is whispering again.", "I have eyes everywhere."]}
+      ]
+    },
+    {
+      "id": "oscar-martinez",
+      "name": "Oscar Martinez",
+      "role": "Accountant",
+      "desk": 4,
+      "look": {"skin": "#cfa078", "hair": "#1f1b1a", "hair_style": "neat", "top": "#4c6b94", "accent": "#7a2c38", "bottom": "#2e323c", "outfit": "shirt_tie", "extras": [], "height": 1.0, "width": 0.96},
+      "idle": [
+        "Actually...",
+        "Why don't you explain this to me like I'm five.",
+        "Your surplus is just money you didn't spend yet.",
+        "The Finer Things Club is the most exclusive club in this office.",
+        "I'm surrounded by idiots.",
+        "That's not what irony means.",
+        "Actually, China is an agrarian society transitioning to manufacturing."
+      ],
+      "start": [
+        "Actually, I should handle this.",
+        "Let's look at the numbers objectively.",
+        "Opening the ledger. No drama."
+      ],
+      "done": [
+        "Solved. And mathematically elegant.",
+        "Actually, that turned out better than expected.",
+        "Done. Ready for the Finer Things Club."
+      ],
+      "fail": [
+        "Actually, this error was completely predictable.",
+        "I warned everyone about this."
+      ],
+      "ask": [
+        "Technically I need your sign-off first.",
+        "Could you review this? Preferably accurately."
+      ],
+      "actions": [
+        {"label": "Say 'Actually...'", "place": "sales_aisle", "anim": "point", "prop": "none", "lines": ["Actually, that's a common misconception.", "Actually, it's pronounced 'espresso'."]},
+        {"label": "Read for Finer Things", "place": "conference_a", "anim": "read", "prop": "paper", "lines": ["Angela's Ashes. No jokes allowed.", "Tea and literature — a brief oasis of sanity."]},
+        {"label": "Check filing cabinets", "place": "cabinets", "anim": "inspect", "prop": "paper", "lines": ["Every quarter reconciled.", "Who filed receipts under 'Miscellaneous Fun'?"]},
+        {"label": "Grab an espresso", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Finally, a decent roast.", "Don't ask me about the surplus again."]}
+      ]
+    },
+    {
+      "id": "kevin-malone",
+      "name": "Kevin Malone",
+      "role": "Accountant",
+      "desk": 5,
+      "look": {"skin": "#efc3a2", "hair": "#4d3626", "hair_style": "receding", "top": "#3e3c3c", "accent": "#7c422a", "bottom": "#34363c", "outfit": "suit", "extras": [], "height": 1.0, "width": 1.15},
+      "idle": [
+        "Why waste time say lot word when few word do trick?",
+        "The trick is to undercook the onions. Everybody is going to get to know each other in the pot.",
+        "A mistake plus keleven gets you home by seven.",
+        "I just want to lie on the beach and eat hot dogs.",
+        "Nice. *smile*",
+        "I'm totally gonna bang Holly... wait, no, snacks!",
+        "When me president, they see. They see.",
+        "Oh yeah! *bites candy bar*",
+        "My secret is pressing the numbers until it looks happy."
+      ],
+      "start": [
+        "Me do task. Fast.",
+        "Ooh, let me type! *click click*",
+        "I got this. Plus keleven."
+      ],
+      "done": [
+        "Done! SeaWorld!",
+        "All finished. Snack time now.",
+        "Nice. Home by seven."
+      ],
+      "fail": [
+        "I dropped the chili...",
+        "Oops. Need more keleven."
+      ],
+      "ask": [
+        "Hey boss, push yes?",
+        "Need help. Few word."
+      ],
+      "actions": [
+        {"label": "Bring famous chili pot", "place": "reception", "anim": "lift", "prop": "chili", "lines": ["I'm up the night before pressing garlic and dicing whole tomatoes.", "Oh no... NOT ON THE CARPET!"]},
+        {"label": "Raid the vending machine", "place": "vending", "anim": "inspect", "prop": "none", "lines": ["Ooh, M&Ms! Always M&Ms.", "Stuck on row B4 again!"]},
+        {"label": "Nap at desk", "place": "desk", "anim": "sleep", "prop": "none", "lines": ["Zzz... pie... zzz...", "Just resting my eyes after lunch."]},
+        {"label": "Check kitchen snacks", "place": "fridge", "anim": "drink", "prop": "mug", "lines": ["Second lunch!", "Is that Angela's yogurt? No, safer to eat brownies."]}
+      ]
+    },
+    {
+      "id": "jim-halpert",
+      "name": "Jim Halpert",
+      "role": "Sales Representative",
+      "desk": 6,
+      "look": {"skin": "#efc4a0", "hair": "#5c3f28", "hair_style": "messy", "top": "#8fb4ea", "accent": "#1f3264", "bottom": "#3b3e44", "outfit": "shirt_tie", "extras": [], "height": 1.05, "width": 0.96},
+      "idle": [
+        "Bears. Beets. Battlestar Galactica.",
+        "Identity theft is not a joke, Jim! Millions of families suffer every year!",
+        "Everything I have I owe to this job... this stupid, wonderful, boring, amazing job.",
+        "*looks directly into the camera*",
+        "Wait, I'm not even sure what Dwight just did.",
+        "Question: what kind of bear is best?",
+        "I put his stapler in Jell-O again.",
+        "One day I'll spend less time pranking Dwight. Not today.",
+        "Big Tuna, signing in."
+      ],
+      "start": [
+        "On it. Right after this prank.",
+        "Sure, I can handle that. Easy.",
+        "Let's see what we've got here..."
+      ],
+      "done": [
+        "Done. *smiles at camera*",
+        "Shipped. Dwight didn't even notice.",
+        "Clean work. I'll go talk to Pam."
+      ],
+      "fail": [
+        "Well, that's... not great. *shrugs at camera*",
+        "Yep, definitely blaming Toby for this one."
+      ],
+      "ask": [
+        "Hey, want to green-light this?",
+        "Quick sanity check before I click go?"
+      ],
+      "actions": [
+        {"label": "Encase stapler in Jell-O", "place": "jim_dwight", "anim": "inspect", "prop": "jello", "lines": ["Dwight, I think your stapler is in custard.", "Worth every minute of my morning."]},
+        {"label": "Chat at Reception", "place": "reception", "anim": "talk", "prop": "none", "lines": ["Hey Beesly, got a second?", "Guess what Dwight just sent from the future."]},
+        {"label": "Impersonate Dwight", "place": "sales_aisle", "anim": "present", "prop": "paper", "lines": ["Bears. Beets. Battlestar Galactica.", "Fact: mustard shirts increase authority by 14%."]},
+        {"label": "Grab coffee from kitchen", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Morning run. Want anything, Pam?", "Staring out the window at Scranton."]}
+      ]
+    },
+    {
+      "id": "dwight-schrute",
+      "name": "Dwight Schrute",
+      "role": "Assistant (to the) Regional Manager",
+      "desk": 7,
+      "look": {"skin": "#efc4a0", "hair": "#5e4028", "hair_style": "parted", "top": "#6c594c", "accent": "#8b5a2b", "bottom": "#5c4c40", "outfit": "suit", "extras": ["glasses"], "height": 1.03, "width": 0.99},
+      "idle": [
+        "False. Black bear.",
+        "Identity theft is not a joke, Jim! Millions of families suffer every year!",
+        "MICHAEL!",
+        "Today, smoking is going to save lives.",
+        "Whenever I'm about to do something, I think, 'Would an idiot do that?' And if they would, I do not do that thing.",
+        "Through concentration, I can raise and lower my cholesterol at will.",
+        "In an ideal world, I would have all 10 fingers on my left hand.",
+        "I am fast. To give you a reference point, I am somewhere between a snake and a mongoose.",
+        "Security in this office park is a joke.",
+        "Schrute Farms beets are undefeated.",
+        "I state my regret."
+      ],
+      "start": [
+        "Affirmative! Executing with maximum efficiency!",
+        "Accepting mission. Weak coworkers stand aside.",
+        "Consider it annihilated!"
+      ],
+      "done": [
+        "Victory! Awarding myself one Schrute Buck.",
+        "Task terminated. Superior performance achieved.",
+        "Complete. Now back to guarding the beet cellar."
+      ],
+      "fail": [
+        "Sabotage! JIM!!",
+        "MICHAEL! The code has breached containment!"
+      ],
+      "ask": [
+        "Requesting command authorization from Regional Manager!",
+        "Approve this immediately! It is a matter of security!"
+      ],
+      "actions": [
+        {"label": "Run a fire drill", "place": "sales_aisle", "anim": "conduct", "prop": "none", "lines": ["Today, smoking is going to save lives!", "What is the procedure?! Stay f***ing calm!"]},
+        {"label": "Award Schrute Bucks", "place": "jim_dwight", "anim": "point", "prop": "cards", "lines": ["Ten Schrute Bucks equals one Stanley Nickel.", "Keep this up and you'll earn a full disadulation."]},
+        {"label": "Patrol the warehouse", "place": "warehouse_pallet", "anim": "inspect", "prop": "box", "lines": ["Checking for ninjas and unauthorized reams.", "All pallets secured. For now."]},
+        {"label": "Check safety board", "place": "notice", "anim": "think", "prop": "paper", "lines": ["Days since nonsense: zero.", "I added karate certification requirements."]}
+      ]
+    },
+    {
+      "id": "stanley-hudson",
+      "name": "Stanley Hudson",
+      "role": "Sales Representative",
+      "desk": 8,
+      "look": {"skin": "#945f38", "hair": "#2c221d", "hair_style": "receding", "top": "#2e467a", "accent": "#8e2d34", "bottom": "#b8aa90", "outfit": "suit", "extras": ["moustache"], "height": 1.0, "width": 1.09},
+      "idle": [
+        "Did I stutter?",
+        "I wake up every morning in a bed that's too small, drive my daughter to a school that's too expensive, and then I go to work to a job for which I get paid too little. But on Pretzel Day? Well, I like Pretzel Day.",
+        "Boy, have you lost your mind? 'Cause I'll help you find it!",
+        "It's Pretzel Day!",
+        "I've been trying to get on jury duty every year since I was eighteen.",
+        "Are we done? It's almost 5:00.",
+        "You can take that meeting and shove it up your butt!",
+        "I do not care what happens here as long as I have my crossword."
+      ],
+      "start": [
+        "Fine. Just let me finish this clue.",
+        "Let's get this over with before 5:00.",
+        "Mm-hmm. Working on it."
+      ],
+      "done": [
+        "Done. Wake me up on Pretzel Day.",
+        "Finished. Now leave me alone.",
+        "Five o'clock somewhere."
+      ],
+      "fail": [
+        "Did I stutter?! Fix it.",
+        "I'm too old for this."
+      ],
+      "ask": [
+        "Sign off on this so I can go home.",
+        "Yes or no. I don't have all day."
+      ],
+      "actions": [
+        {"label": "Enjoy Pretzel Day", "place": "kitchen_table", "anim": "drink", "prop": "pretzel", "lines": ["Oh, sweet glorious Pretzel Day.", "The works: caramel, chocolate, cinnamon sugar, everything."]},
+        {"label": "Do crossword puzzle", "place": "desk", "anim": "read", "prop": "paper", "lines": ["Seven letters across: 'annoying boss'.", "Shh. I'm busy."]},
+        {"label": "Wait at water cooler", "place": "cooler", "anim": "think", "prop": "mug", "lines": ["364 days until the next Pretzel Day.", "Is Michael still talking?"]},
+        {"label": "Power nap", "place": "waiting_sofa", "anim": "sleep", "prop": "none", "lines": ["If it's before 5:00, don't wake me.", "Floridian retirement dreams."]}
+      ]
+    },
+    {
+      "id": "phyllis-vance",
+      "name": "Phyllis Vance",
+      "role": "Sales Representative",
+      "desk": 9,
+      "look": {"skin": "#f0c6ab", "hair": "#b28a62", "hair_style": "bob", "top": "#7c5896", "accent": "#f0e8da", "bottom": "#423e4a", "outfit": "cardigan", "extras": ["glasses", "necklace"], "height": 0.96, "width": 1.07},
+      "idle": [
+        "Close your mouth, sweetie, you look like a trout.",
+        "You have a lot to learn about this town, sweetie.",
+        "Bob Vance, Vance Refrigeration.",
+        "I love going to bars with Bob. I tend to wear something low-cut and get men to flirt with me. And Bob beats them up.",
+        "Pop-carn.",
+        "Hand them over, numb-nuts."
+      ],
+      "start": [
+        "Okay, sweetie, I'm on it.",
+        "I'll handle this nicely.",
+        "Wait till Bob hears about this client."
+      ],
+      "done": [
+        "All done, sweetie!",
+        "Finished! Might celebrate with some pop-carn.",
+        "Nice and smooth."
+      ],
+      "fail": [
+        "Oh honey, no.",
+        "Careful, or I'll get Bob."
+      ],
+      "ask": [
+        "Need your quick okay, sweetie.",
+        "Should I go ahead with this?"
+      ],
+      "actions": [
+        {"label": "Make microwave popcorn", "place": "microwave", "anim": "inspect", "prop": "none", "lines": ["I'm making pop-carn. Smells like fun!", "Someone needs to clean the other microwave."]},
+        {"label": "Visit Bob Vance", "place": "sales_aisle", "anim": "wave", "prop": "none", "lines": ["Hi, Bob! Tell them what line of work you're in.", "He's so romantic."]},
+        {"label": "Knit a cozy scarf", "place": "desk", "anim": "think", "prop": "none", "lines": ["Michael's oven mitt took me all weekend.", "Close your mouth, sweetie."]},
+        {"label": "Sip afternoon tea", "place": "kitchen_table", "anim": "drink", "prop": "mug", "lines": ["A peaceful break from the office drama.", "Bob bought me a perfume from metropolitan Orlando."]}
+      ]
+    },
+    {
+      "id": "andy-bernard",
+      "name": "Andy Bernard",
+      "role": "Sales Representative",
+      "desk": 10,
+      "look": {"skin": "#efc4a0", "hair": "#473124", "hair_style": "neat", "top": "#8fb4ea", "accent": "#2d783d", "bottom": "#988e74", "outfit": "shirt_tie", "extras": ["striped_tie"], "height": 1.01, "width": 0.98},
+      "idle": [
+        "Rit-dit-dit-do-doo!",
+        "Sorry I annoyed you with my friendship.",
+        "I went to Cornell. Ever heard of it?",
+        "I wish there was a way to know you're in the good old days before you've actually left them.",
+        "Nard Dog is in the building!",
+        "Here Comes Treble, class of '95!",
+        "Beer me that CD.",
+        "Break me off a piece of that... Fancy Feast?"
+      ],
+      "start": [
+        "Rit-dit-dit-do-doo! Nard Dog is on it!",
+        "Cornell didn't raise a quitter! Let's go!",
+        "Tuna! Watch me crush this."
+      ],
+      "done": [
+        "Boom! Big Red energy!",
+        "Finished! Someone cue the a cappella!",
+        "Nailed it! Beer me five."
+      ],
+      "fail": [
+        "*punches drywall*",
+        "That was NOT in the good old days!"
+      ],
+      "ask": [
+        "Hey Tuna — or Boss — can I get a thumbs up?",
+        "Please approve? Sorry I annoyed you with my permission request."
+      ],
+      "actions": [
+        {"label": "Sing a cappella", "place": "conference_a", "anim": "conduct", "prop": "none", "lines": ["In the jungle, the mighty jungle! A-weema-weh!", "Here Comes Treble forever!"]},
+        {"label": "Do Cornell cheer", "place": "sales_aisle", "anim": "cheer", "prop": "none", "lines": ["Rit-dit-dit-do-doo! Ever heard of Cornell?", "Big Red bear pride!"]},
+        {"label": "Cool off at window", "place": "window", "anim": "stretch", "prop": "none", "lines": ["Anger management: name repetition, personality mirroring.", "Deep breaths, Drew."]},
+        {"label": "Cold call like a pro", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["Hey! It's the Nard Dog calling about paper!", "Break me off a piece of that... football cream?"]}
+      ]
+    },
+    {
+      "id": "karen-filippelli",
+      "name": "Karen Filippelli",
+      "role": "Sales Representative",
+      "desk": 11,
+      "look": {"skin": "#e6b898", "hair": "#3b281c", "hair_style": "ponytail", "top": "#3e4a66", "accent": "#e8eaf0", "bottom": "#2e323c", "outfit": "blazer", "extras": [], "height": 0.98, "width": 0.94},
+      "idle": [
+        "Have you seen Pam's painting?",
+        "I'm transferring to Utica if this gets any weirder.",
+        "Call of Duty! Sniper rifle, Carentan.",
+        "Stamford was way quieter than Scranton.",
+        "Does anyone actually do sales around here?",
+        "Why does Dwight keep calling me a spy from Utica?"
+      ],
+      "start": [
+        "Got it. I'll keep it focused.",
+        "Handling this professionally.",
+        "On it — no Scranton distractions."
+      ],
+      "done": [
+        "Done and sent!",
+        "Clean close. Utica would be proud.",
+        "Finished ahead of schedule."
+      ],
+      "fail": [
+        "Wait, that shouldn't have broken.",
+        "Okay, let's fix this fast."
+      ],
+      "ask": [
+        "Need your approval before pushing this live.",
+        "Good to proceed?"
+      ],
+      "actions": [
+        {"label": "Make a sales call", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["Hi, calling from Dunder Mifflin Scranton branch.", "Yes, I can beat that price per ream."]},
+        {"label": "Take a coffee break", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Do they even have Herr's chips here?", "Long day in Scranton."]},
+        {"label": "Check whiteboard", "place": "whiteboard", "anim": "inspect", "prop": "none", "lines": ["At least the tasks are organized.", "Wait — who wrote 'Prison Mike' on Done?"]},
+        {"label": "Look out window", "place": "window", "anim": "think", "prop": "none", "lines": ["Not bad, Scranton. Almost charming.", "Back to work."]}
+      ]
+    },
+    {
+      "id": "creed-bratton",
+      "name": "Creed Bratton",
+      "role": "Quality Assurance",
+      "desk": 12,
+      "look": {"skin": "#efc4a0", "hair": "#b0b2b8", "hair_style": "receding", "top": "#3e424c", "accent": "#2d4c8a", "bottom": "#343740", "outfit": "suit", "extras": [], "height": 1.0, "width": 0.99},
+      "idle": [
+        "If I can't scuba, then what's this all been about?",
+        "Nobody steals from Creed Bratton and gets away with it. The last person to do this disappeared. His name? Creed Bratton.",
+        "Cool beans, man. I live by the quarry. We should hang out and throw things down there.",
+        "I'm thirty. Well, in November I'll be thirty.",
+        "Quabity Assuance! No, no, but I'm getting close.",
+        "Boboddy! What does the first B stand for? Biznus!",
+        "I've been involved in a number of cults, both as a leader and a follower.",
+        "You're paying way too much for worms, man. Who's your worm guy?"
+      ],
+      "start": [
+        "Quabity Assuance, reporting for duty!",
+        "I've done way sketchier jobs than this.",
+        "Sure, boss. No paper trail."
+      ],
+      "done": [
+        "All set. And definitely not illegal.",
+        "Done. I threw the extra files down the quarry.",
+        "BOBODDY complete!"
+      ],
+      "fail": [
+        "If my parents see this, I am toast.",
+        "I wasn't even here today."
+      ],
+      "ask": [
+        "Hey boss, pretend you didn't see this and say yes.",
+        "Sign here. Use a fake name."
+      ],
+      "actions": [
+        {"label": "Do a cartwheel", "place": "sales_aisle", "anim": "dance", "prop": "none", "lines": ["Oh, f*** you! *does terrible cartwheel*", "Wait — that was my New Year's resolution!"]},
+        {"label": "Start BOBODDY meeting", "place": "whiteboard", "anim": "present", "prop": "none", "lines": ["B is for Biznus! Good, Kevin!", "What are we doing? We're making acronyms."]},
+        {"label": "Sprout mung beans", "place": "desk", "anim": "sniff", "prop": "none", "lines": ["Very nutritious, but they smell like death.", "That's just my drawer."]},
+        {"label": "Inspect warehouse boxes", "place": "warehouse_rack", "anim": "inspect", "prop": "box", "lines": ["I definitely don't sleep behind these.", "Good quality cardboard."]}
+      ]
+    },
+    {
+      "id": "meredith-palmer",
+      "name": "Meredith Palmer",
+      "role": "Supplier Relations",
+      "desk": 13,
+      "look": {"skin": "#f0c7ae", "hair": "#b8442a", "hair_style": "bob", "top": "#5d7a56", "accent": "#f2e8da", "bottom": "#343b48", "outfit": "cardigan", "extras": [], "height": 0.99, "width": 0.99},
+      "idle": [
+        "It's casual day! Bunch of prudes.",
+        "Have you ever had sirloin steak, honey?",
+        "Stop fighting! It's college!",
+        "I got my Ph.D. in school psychology while working here!",
+        "No more steaks for discounts. Wait, maybe one more.",
+        "Anyone want a Diet Coke? Totally just soda."
+      ],
+      "start": [
+        "Alright, let's knock this out before happy hour.",
+        "I've got a supplier hookup for this.",
+        "Hold my mug, I'm going in."
+      ],
+      "done": [
+        "Boom! Got us a discount AND Outback gift cards.",
+        "Done! Time to celebrate at Poor Richard's.",
+        "All wrapped up."
+      ],
+      "fail": [
+        "Hey, nobody told me there was a rule against that!",
+        "Not my fault, blame the rabies."
+      ],
+      "ask": [
+        "Need your okay so I can get out of here.",
+        "Push the green button, honey."
+      ],
+      "actions": [
+        {"label": "Sip mysterious mug", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Just orange juice. Morning vitamin C.", "Don't sniff it."]},
+        {"label": "Inspect supplier boxes", "place": "warehouse_pallet", "anim": "inspect", "prop": "paper", "lines": ["Got Hammermill to throw in extra coupons.", "Always negotiate."]},
+        {"label": "Take a stretch", "place": "creed_corner", "anim": "stretch", "prop": "none", "lines": ["It's casual day, relax!", "Nobody's even looking."]},
+        {"label": "Check vending snacks", "place": "vending", "anim": "point", "prop": "none", "lines": ["Need something salty.", "Good enough for me."]}
+      ]
+    },
+    {
+      "id": "jan-levinson",
+      "name": "Jan Levinson",
+      "role": "VP of Sales (Corporate)",
+      "desk": 14,
+      "look": {"skin": "#f2cbb2", "hair": "#d8be7c", "hair_style": "long", "top": "#282c34", "accent": "#f6f2e8", "bottom": "#24262c", "outfit": "blazer", "extras": ["earrings"], "height": 1.0, "width": 0.94},
+      "idle": [
+        "Just call me Levinson in the morning, baby.",
+        "Welcome to Serenity by Jan!",
+        "You took me by the hand, made me a man...",
+        "That one night! You made everything alright!",
+        "This candle smells like bonfire. Smell it!",
+        "I'm evaluating the Scranton branch's efficiency."
+      ],
+      "start": [
+        "Let's keep this completely professional.",
+        "Corporate expects results immediately.",
+        "Reviewing the branch proposal."
+      ],
+      "done": [
+        "Acceptable. Better than Stamford.",
+        "Complete. Now please smell my candle.",
+        "Done. Michael, stop grinning."
+      ],
+      "fail": [
+        "Are you kidding me, Michael?!",
+        "That is a massive liability."
+      ],
+      "ask": [
+        "I need corporate approval before proceeding.",
+        "Please sign off on this immediately."
+      ],
+      "actions": [
+        {"label": "Light Serenity by Jan", "place": "michael_office", "anim": "present", "prop": "candle", "lines": ["Just smell it. It's James Bonfire!", "When I get frustrated, I just smell all my candles."]},
+        {"label": "Call corporate HQ", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["Yes, David, Scranton is somehow #1 again.", "I don't understand how Michael does it either."]},
+        {"label": "Review conference board", "place": "conference_b", "anim": "point", "prop": "paper", "lines": ["Your numbers are up. Don't celebrate too early.", "Focus on the quarterly plan."]},
+        {"label": "Sip wine-colored tea", "place": "kitchen_table", "anim": "drink", "prop": "mug", "lines": ["It has an oaky afterbirth.", "Don't ask."]}
+      ]
+    },
+    {
+      "id": "david-wallace",
+      "name": "David Wallace",
+      "role": "CFO / CEO",
+      "desk": 15,
+      "look": {"skin": "#efc4a0", "hair": "#4d4642", "hair_style": "neat", "top": "#28344c", "accent": "#b0262a", "bottom": "#252f44", "outfit": "suit", "extras": ["brown_shoes"], "height": 1.03, "width": 0.98},
+      "idle": [
+        "Suck It! Take out your Suck It and you suck it!",
+        "Michael, what are you doing here?",
+        "Scranton is our most profitable branch. Somehow.",
+        "Let's keep the quarterly budget reasonable.",
+        "Wait... why did you cut the face off the CPR dummy?",
+        "May I ask why you're calling me during a shareholder meeting?"
+      ],
+      "start": [
+        "Good morning, team. Let's get this squared away.",
+        "Reviewing the financials and stepping in.",
+        "Alright, let's execute cleanly."
+      ],
+      "done": [
+        "Excellent work, Scranton. Seriously.",
+        "Approved and finalized. Thank you.",
+        "Clean execution. Tell Michael good job."
+      ],
+      "fail": [
+        "I'm going to need a full explanation for this.",
+        "We really cannot afford another incident."
+      ],
+      "ask": [
+        "Can I get executive sign-off on this?",
+        "Waiting on your approval from corporate."
+      ],
+      "actions": [
+        {"label": "Review branch numbers", "place": "whiteboard", "anim": "inspect", "prop": "paper", "lines": ["Wait — why are Dwight's expenses labeled 'weaponry'?", "Still profitable. I won't question it."]},
+        {"label": "Pitch Suck It!", "place": "conference_a", "anim": "present", "prop": "none", "lines": ["It's a vacuum that sucks up toys! *drum solo*", "The military bought the patent!"]},
+        {"label": "Take New York call", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["No, Michael, I cannot fire Toby just because.", "Thanks for checking in."]},
+        {"label": "Sip coffee calmly", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["*long patient sigh*", "It's always something at Scranton."]}
+      ]
+    },
+    {
+      "id": "robert-california",
+      "name": "Robert California",
+      "role": "CEO",
+      "desk": 16,
+      "look": {"skin": "#efd0b2", "hair": "#1f1d20", "hair_style": "slick", "top": "#2b2e35", "accent": "#1e2026", "bottom": "#25282e", "outfit": "suit_open", "extras": [], "height": 1.03, "width": 0.98},
+      "idle": [
+        "I am the Lizard King.",
+        "Would you prefer a nature metaphor or a sexual metaphor?",
+        "I will not be blackmailed by some ineffectual, privileged, effete, soft-penised debutante.",
+        "There is only sex. Everything is sex.",
+        "Sometimes the flowers arrange themselves.",
+        "I'm fine, bitch. I'm fine."
+      ],
+      "start": [
+        "Fascinating. Let's unravel this completely.",
+        "I'll take command. Watch closely.",
+        "Everything bends to intention."
+      ],
+      "done": [
+        "Complete. As inevitable as the tide.",
+        "Splendid. I knew the answer before we began.",
+        "Done. Now let's discuss eastern European gymnasts."
+      ],
+      "fail": [
+        "This chaos is strangely illuminating.",
+        "You don't even know my real name."
+      ],
+      "ask": [
+        "Do you have the courage to approve this?",
+        "Make your decision. Hesitation reveals everything."
+      ],
+      "actions": [
+        {"label": "Give cryptic monologue", "place": "conference_a", "anim": "present", "prop": "none", "lines": ["Everything is a metaphor. Even this spreadsheet.", "You don't even know my real name. I'm the Lizard King."]},
+        {"label": "Stare intensely", "place": "sales_aisle", "anim": "think", "prop": "none", "lines": ["*silent unblinking stare*", "Tell me what you truly want from paper."]},
+        {"label": "Drink straight espresso", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["I prefer it bitter and unforgiving.", "Ah. Clarity."]},
+        {"label": "Inspect branch power", "place": "michael_office", "anim": "inspect", "prop": "none", "lines": ["Power is never given. It is noticed.", "I'll take this office today."]}
+      ]
+    },
+    {
+      "id": "bob-vance",
+      "name": "Bob Vance",
+      "role": "Bob Vance, Vance Refrigeration",
+      "desk": 17,
+      "look": {"skin": "#efc4a0", "hair": "#5a5048", "hair_style": "neat", "top": "#9ec2e8", "accent": "#a82428", "bottom": "#4f525a", "outfit": "shirt_tie", "extras": ["moustache", "tie_bar", "brown_shoes"], "height": 1.04, "width": 1.08},
+      "idle": [
+        "Bob Vance, Vance Refrigeration.",
+        "What line of work you in, Bob?",
+        "Nobody messes with my Phyllis.",
+        "Need a commercial walk-in cooler? Call Vance Refrigeration.",
+        "Good day, gentlemen. *hands business card*",
+        "You've got a lot to learn about refrigeration, pal."
+      ],
+      "start": [
+        "Bob Vance, Vance Refrigeration — on the job.",
+        "Consider it cooled and handled.",
+        "I'll take care of it personally."
+      ],
+      "done": [
+        "Signed, Bob Vance, Vance Refrigeration.",
+        "Done. Ice cold execution.",
+        "Tell Phyllis I'm finished."
+      ],
+      "fail": [
+        "Not cool. Not cool at all.",
+        "Let's fix that compressor fast."
+      ],
+      "ask": [
+        "Just need a signature for Bob Vance, Vance Refrigeration.",
+        "Good to roll?"
+      ],
+      "actions": [
+        {"label": "Introduce himself", "place": "reception", "anim": "wave", "prop": "cards", "lines": ["Bob Vance, Vance Refrigeration.", "Here's my card. Bob Vance, Vance Refrigeration."]},
+        {"label": "Check office fridge", "place": "fridge", "anim": "inspect", "prop": "none", "lines": ["Good seal. Could be a Vance unit.", "Needs freon? Call Vance Refrigeration."]},
+        {"label": "Say hi to Phyllis", "place": "sales_aisle", "anim": "talk", "prop": "none", "lines": ["Hey honey, dinner at Poor Richard's?", "Anyone bothering you?"]},
+        {"label": "Inspect warehouse bay", "place": "warehouse_pallet", "anim": "inspect", "prop": "none", "lines": ["My warehouse is right down the hall.", "Solid pallets."]}
+      ]
+    },
+    {
+      "id": "kelly-kapoor",
+      "name": "Kelly Kapoor",
+      "role": "Customer Service Representative",
+      "desk": 18,
+      "look": {"skin": "#c4844a", "hair": "#211a18", "hair_style": "bob", "top": "#b02b6e", "accent": "#f4b4cc", "bottom": "#5e5078", "outfit": "skirt_cardigan", "extras": ["earrings", "necklace"], "height": 0.96, "width": 0.93},
+      "idle": [
+        "First of all, how dare you?",
+        "I talk a lot, so I've learned to tune myself out.",
+        "I am the Business Bitch.",
+        "Ryan used me as an object.",
+        "I have a lot of questions. Number one: how dare you?",
+        "Who says 'exactly'?! Fashion show! Fashion show at lunch!",
+        "Did you hear what Brad Pitt and Angelina did?"
+      ],
+      "start": [
+        "OMG yes! The Business Bitch is on it!",
+        "Let me totally handle this while texting Ryan!",
+        "This is gonna be SO iconic."
+      ],
+      "done": [
+        "Done! Fashion show at lunch!",
+        "Finished! Basically I'm a genius.",
+        "BOOM! Solved! Follow me for more tips."
+      ],
+      "fail": [
+        "First of all, how dare you?!",
+        "UGH, Ryan probably broke this!"
+      ],
+      "ask": [
+        "OMG please approve this right now!",
+        "Yes or no? I literally cannot wait."
+      ],
+      "actions": [
+        {"label": "Customer service call", "place": "desk", "anim": "phone", "prop": "phone", "lines": ["Dunder Mifflin Customer Service, this is Kelly!", "No, let me tell you about my weekend first!"]},
+        {"label": "Gossip in the Annex", "place": "annex", "anim": "talk", "prop": "none", "lines": ["Fashion show! Fashion show! Fashion show at lunch!", "Ryan totally looked at me twice today!"]},
+        {"label": "Show off outfit", "place": "sales_aisle", "anim": "dance", "prop": "none", "lines": ["I'm the Business Bitch!", "This cardigan is literally everything."]},
+        {"label": "Check vending machine", "place": "vending", "anim": "inspect", "prop": "none", "lines": ["Do they have anything zero-calorie?", "Ugh, fine, pretzels."]}
+      ]
+    },
+    {
+      "id": "toby-flenderson",
+      "name": "Toby Flenderson",
+      "role": "Human Resources",
+      "desk": 19,
+      "look": {"skin": "#efd0b8", "hair": "#9c7e58", "hair_style": "neat", "top": "#98a49c", "accent": "#665c54", "bottom": "#5c564c", "outfit": "shirt_tie", "extras": [], "height": 1.0, "width": 0.96},
+      "idle": [
+        "Why are you the way that you are?",
+        "I'm moving to Costa Rica.",
+        "I have to remind everyone about the workplace conduct policy.",
+        "Anyone want to read my Chad Flenderman mystery novel?",
+        "Michael threw my complaint box into the trash again.",
+        "*sighs softly*"
+      ],
+      "start": [
+        "Oh, sure... I'll work on that quietly.",
+        "I'll handle this right after filing the incident forms.",
+        "Okay, let's keep things compliant."
+      ],
+      "done": [
+        "All done. Hope Michael doesn't yell at me.",
+        "Finished. Back to the Annex.",
+        "Complete. Filed cleanly."
+      ],
+      "fail": [
+        "Oh no... Michael is going to blame me.",
+        "I'll write up an incident report..."
+      ],
+      "ask": [
+        "Um, excuse me, could you approve this when you have a second?",
+        "Sorry to bother you, just need a quick okay."
+      ],
+      "actions": [
+        {"label": "File HR complaints", "place": "cabinets", "anim": "inspect", "prop": "paper", "lines": ["There's a special folder just for Dwight.", "Another memo from Corporate."]},
+        {"label": "Read Chad Flenderman", "place": "annex", "anim": "read", "prop": "paper", "lines": ["Chapter four: A dark night in Scranton.", "Finer Things Club will love this."]},
+        {"label": "Try visiting Michael", "place": "michael_office", "anim": "wave", "prop": "none", "lines": ["Hey Michael, got a quick HR update...", "Okay, I'll leave."]},
+        {"label": "Sigh at water cooler", "place": "cooler", "anim": "think", "prop": "mug", "lines": ["Costa Rica sounds so warm right now.", "Just a few more years."]}
+      ]
+    },
+    {
+      "id": "ryan-howard",
+      "name": "Ryan Howard",
+      "role": "Temp / Sales / Former VP",
+      "desk": 20,
+      "look": {"skin": "#efc4a0", "hair": "#26201e", "hair_style": "neat", "top": "#93b6e8", "accent": "#1e3264", "bottom": "#3b3e44", "outfit": "shirt_tie", "extras": [], "height": 0.99, "width": 0.95},
+      "idle": [
+        "Ryan started the fire!",
+        "It's a cheese pita. I hit toast, not oven!",
+        "I'm working on a startup called WUPHF.com!",
+        "Ever since I went to Thailand — actually Fort Lauderdale — I've changed.",
+        "I don't want to be the 'temp' anymore.",
+        "Did you check my blog? It's a Word document."
+      ],
+      "start": [
+        "Sure, I'll disrupt this workflow.",
+        "Putting it on my Dunder Mifflin Infinity roadmap.",
+        "On it. Very Web 2.0."
+      ],
+      "done": [
+        "Shipped. Huge engagement.",
+        "Done. Basically a WUPHF moment.",
+        "All set. Putting this in my pitch deck."
+      ],
+      "fail": [
+        "Wait, I hit toast! Not oven!",
+        "Total pivot opportunity."
+      ],
+      "ask": [
+        "Hey, green-light my MVP?",
+        "Need your quick sign-off to scale this."
+      ],
+      "actions": [
+        {"label": "Toast a cheese pita", "place": "microwave", "anim": "inspect", "prop": "none", "lines": ["Oh no, it's smoking! *fire alarm*", "Ry-an star-ted the fire!"]},
+        {"label": "Pitch WUPHF.com", "place": "conference_b", "anim": "present", "prop": "paper", "lines": ["Fax, email, text, and Twitter ALL AT ONCE!", "It's a billion-dollar brand."]},
+        {"label": "Hide from Kelly", "place": "copier", "anim": "think", "prop": "phone", "lines": ["Acting very busy by the copier.", "Definitely not checking my Word blog."]},
+        {"label": "Grab fancy coffee", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["I only drink single-origin now.", "Scranton just doesn't get my vision."]}
+      ]
+    },
+    {
+      "id": "gabe-lewis",
+      "name": "Gabe Lewis",
+      "role": "Sabre Coordinating Director",
+      "desk": 21,
+      "look": {"skin": "#f4d4be", "hair": "#5c4836", "hair_style": "sidepart", "top": "#e0e4ec", "accent": "#524c68", "bottom": "#2e323c", "outfit": "shirt_tie", "extras": [], "height": 1.1, "width": 0.9},
+      "idle": [
+        "Ciao! I'm Sabre's liaison.",
+        "Shut up about the sun! SHUT UP ABOUT THE SUN!",
+        "I watch a lot of Cinema of the Unsettling.",
+        "I've been taking karate classes online.",
+        "Jo Bennett wants this done right.",
+        "I am the toilet of this office. Everyone just dumps on me."
+      ],
+      "start": [
+        "I'll coordinate this seamlessly.",
+        "On it. Tallest person in the room, reporting in.",
+        "Corporate synergy engaged."
+      ],
+      "done": [
+        "Complete! Ciao!",
+        "Done. Jo will be thrilled.",
+        "Wrapped up with Sabre precision."
+      ],
+      "fail": [
+        "Oh no... not another Sabre printer fire.",
+        "Shut up about the sun! Fix the build!"
+      ],
+      "ask": [
+        "Please authorize per Sabre policy.",
+        "Awaiting your approval, ciao."
+      ],
+      "actions": [
+        {"label": "Say 'Ciao!'", "place": "annex", "anim": "wave", "prop": "none", "lines": ["Ciao! Just checking in.", "Flush with corporate vibes."]},
+        {"label": "Inspect Sabre printer", "place": "copier", "anim": "inspect", "prop": "none", "lines": ["Definitely won't catch fire. Probably.", "All firmware up to date."]},
+        {"label": "Read policy binder", "place": "desk", "anim": "read", "prop": "paper", "lines": ["Per Section 4 of the Sabre handbook...", "No talking about the sun."]},
+        {"label": "Stretch tall frame", "place": "sales_aisle", "anim": "stretch", "prop": "none", "lines": ["Careful of the fluorescent lights.", "Online karate flexibility!"]}
+      ]
+    },
+    {
+      "id": "holly-flax",
+      "name": "Holly Flax",
+      "role": "Human Resources",
+      "desk": 22,
+      "look": {"skin": "#f4d2bc", "hair": "#d9bd78", "hair_style": "ponytail", "top": "#6c9e82", "accent": "#f6efe0", "bottom": "#424b58", "outfit": "cardigan", "extras": [], "height": 0.97, "width": 0.94},
+      "idle": [
+        "I am Yoda! Talk like this I do.",
+        "Michael is hilarious! Wait, why doesn't anyone laugh?",
+        "This place feels like home.",
+        "Wait — Kevin's an accountant?",
+        "Let's do ethics training with puppets!",
+        "My favorite band? Actually I'm just thrilled to be in Scranton."
+      ],
+      "start": [
+        "Ooh, fun! I'm on it!",
+        "Handling this with good energy and a Yoda voice.",
+        "Ready to help!"
+      ],
+      "done": [
+        "Finished it I have! Happy dance!",
+        "All done! High five, Michael!",
+        "Wrapped up nicely!"
+      ],
+      "fail": [
+        "Oops! Good thing nobody got hurt.",
+        "Uh-oh, better fix that together."
+      ],
+      "ask": [
+        "Approve this you must? Pretty please?",
+        "Quick HR check before I continue!"
+      ],
+      "actions": [
+        {"label": "Do Yoda impression", "place": "michael_office", "anim": "cheer", "prop": "none", "lines": ["Best boss you are, Michael!", "Pass the stapler, hmm?"]},
+        {"label": "Run ethics training", "place": "conference_a", "anim": "present", "prop": "paper", "lines": ["Let's talk about workplace ethics!", "Okay, maybe no time theft today."]},
+        {"label": "Grab coffee together", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Nothing beats Scranton coffee.", "Wait, is there a hot-dish today?"]},
+        {"label": "Chat in the Annex", "place": "annex", "anim": "talk", "prop": "none", "lines": ["Everyone here is so sweet!", "I love this office."]}
+      ]
+    },
+    {
+      "id": "nellie-bertram",
+      "name": "Nellie Bertram",
+      "role": "Special Projects",
+      "desk": 23,
+      "look": {"skin": "#f4d0b8", "hair": "#b84430", "hair_style": "long", "top": "#2f5f68", "accent": "#f0c860", "bottom": "#2a2d36", "outfit": "blazer", "extras": ["earrings"], "height": 0.99, "width": 0.95},
+      "idle": [
+        "I have a simple rule: if the seat is open, the job is open.",
+        "Have you ever tasted a taco? Are they supposed to crunch?",
+        "Special Projects, reporting in!",
+        "Stop looking at my breasts and start looking at my penis — wait, no, that was the speech.",
+        "I'm giving myself a raise. Actually, everybody gets a raise!",
+        "Have you got any American coffee that tastes like tea?"
+      ],
+      "start": [
+        "Right! Let's take over this task splendidly.",
+        "If the task is open, it's mine!",
+        "On it with British flair."
+      ],
+      "done": [
+        "Smashing! Absolute triumph.",
+        "Done! Time for a taco.",
+        "All sorted, darling."
+      ],
+      "fail": [
+        "Bloody hell, who wrote this?",
+        "Oh dear. Let's quietly blame Andy."
+      ],
+      "ask": [
+        "Be a dear and approve this?",
+        "Sign off, love?"
+      ],
+      "actions": [
+        {"label": "Try a taco", "place": "kitchen_table", "anim": "inspect", "prop": "none", "lines": ["Two tacos for thirty dollars! What a bargain!", "Watch out for the shell."]},
+        {"label": "Claim empty desk", "place": "michael_office", "anim": "point", "prop": "none", "lines": ["If the seat is empty, I'm the manager!", "I'm giving everyone a five percent raise."]},
+        {"label": "Make a cuppa", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Proper tea, not swamp water.", "Lovely."]},
+        {"label": "Review projects", "place": "whiteboard", "anim": "present", "prop": "paper", "lines": ["Special Projects stays on top!", "Brilliant."]}
+      ]
+    },
+    {
+      "id": "carol-stills",
+      "name": "Carol Stills",
+      "role": "Real Estate Agent",
+      "desk": 24,
+      "look": {"skin": "#f2cab0", "hair": "#b08a58", "hair_style": "bob", "top": "#3e6288", "accent": "#f6efe0", "bottom": "#2e323c", "outfit": "blazer", "extras": ["earrings"], "height": 0.98, "width": 0.94},
+      "idle": [
+        "Hi, Michael — no, I'm not dressed as a cheerleader.",
+        "This condo has great natural light and zero fire hazards.",
+        "Just dropping off the closing papers!",
+        "Nice office park. Classic Scranton brick.",
+        "Michael, please stop telling clients we're engaged.",
+        "This floor plan really flows nicely."
+      ],
+      "start": [
+        "Let's close this smoothly.",
+        "I'll handle the paperwork right away.",
+        "Getting the contract ready."
+      ],
+      "done": [
+        "Sold! Clean closing.",
+        "All signed and wrapped up.",
+        "Ready to hand over the keys."
+      ],
+      "fail": [
+        "Looks like the inspection caught something.",
+        "Hold off on signing until we fix this."
+      ],
+      "ask": [
+        "Need your initials on the closing line.",
+        "Ready to sign?"
+      ],
+      "actions": [
+        {"label": "Bring closing papers", "place": "michael_office", "anim": "talk", "prop": "paper", "lines": ["Just need your signature here, Michael.", "It's a thirty-year mortgage."]},
+        {"label": "Admire Scranton view", "place": "window", "anim": "inspect", "prop": "none", "lines": ["Great curb appeal.", "Brick buildings always hold value."]},
+        {"label": "Wait at reception", "place": "waiting_sofa", "anim": "read", "prop": "paper", "lines": ["Lovely waiting area.", "Pam is so polite."]},
+        {"label": "Grab coffee", "place": "coffee", "anim": "drink", "prop": "mug", "lines": ["Busy day of showings.", "Thanks!"]}
+      ]
+    },
+    {
+      "id": "darryl-philbin",
+      "name": "Darryl Philbin",
+      "role": "Warehouse Foreman",
+      "desk": 25,
+      "look": {"skin": "#7c4f32", "hair": "#1c1816", "hair_style": "neat", "top": "#384e68", "accent": "#f0c23c", "bottom": "#343942", "outfit": "hoodie", "extras": ["beard"], "height": 1.04, "width": 1.12},
+      "idle": [
+        "Dinkin' flicka.",
+        "Bippity boppity, give me the zoppity.",
+        "Don't touch the baler, Michael.",
+        "Down in the warehouse we actually ship the paper.",
+        "You can't just yell 'I declare bankruptcy' and expect anything to happen.",
+        "Fleece it out, going mach five."
+      ],
+      "start": [
+        "Bippity boppity, I'm on it.",
+        "Loading it up right now.",
+        "Warehouse crew handling business."
+      ],
+      "done": [
+        "Shipped and signed. Dinkin' flicka.",
+        "Loaded onto the truck. Clean work.",
+        "Done! Going upstairs for a break."
+      ],
+      "fail": [
+        "Hey! Who messed with the baler?",
+        "Stop everything, we got a pallet down."
+      ],
+      "ask": [
+        "Need your sign-off on the shipping manifest.",
+        "Give me the green light so the truck can roll."
+      ],
+      "actions": [
+        {"label": "Stack paper pallets", "place": "warehouse_pallet", "anim": "lift", "prop": "box", "lines": ["Five hundred reams, stacked tight.", "Don't let Michael drive the forklift."]},
+        {"label": "Check the pallet jack", "place": "pallet_jack", "anim": "inspect", "prop": "none", "lines": ["Safe and locked.", "Baler is strictly off-limits to upstairs."]},
+        {"label": "Talk to Michael", "place": "michael_office", "anim": "talk", "prop": "paper", "lines": ["Yes, 'bippity boppity' means good job.", "Seriously, no forklifts."]},
+        {"label": "Grab break room snack", "place": "vending", "anim": "drink", "prop": "mug", "lines": ["Dinkin' flicka.", "Earned this break."]}
+      ]
+    },
+    {
+      "id": "roy-anderson",
+      "name": "Roy Anderson",
+      "role": "Warehouse Worker",
+      "desk": 26,
+      "look": {"skin": "#efc4a0", "hair": "#5c3f28", "hair_style": "neat", "top": "#4e5c48", "accent": "#d9b36a", "bottom": "#3b4454", "outfit": "hoodie", "extras": ["beard"], "height": 1.05, "width": 1.1},
+      "idle": [
+        "Moving forty cases of 20-pound bond before noon.",
+        "Ask Darryl before touching the forklift.",
+        "See you at Poor Richard's after work.",
+        "Hey, has anyone seen Pam's art show flyer?",
+        "We're unloading the Scranton truck at dock two.",
+        "Tell the upstairs guys to stop leaving boxes in the aisle."
+      ],
+      "start": [
+        "Got it. Heavy lifting coming up.",
+        "On it — rolling out the pallet.",
+        "Let's knock this load out."
+      ],
+      "done": [
+        "Packed and loaded!",
+        "All done. Clocking out soon.",
+        "Easy work."
+      ],
+      "fail": [
+        "Box slipped! Catching it!",
+        "Whoa, hold up on that shipment."
+      ],
+      "ask": [
+        "Need a signature on the dock sheet.",
+        "Clear to load this?"
+      ],
+      "actions": [
+        {"label": "Move Dunder paper box", "place": "warehouse_rack", "anim": "lift", "prop": "box", "lines": ["Heavy stuff goes on the bottom shelf.", "All boxed up."]},
+        {"label": "Use pallet jack", "place": "pallet_jack", "anim": "inspect", "prop": "none", "lines": ["Wheel bearings look good.", "Ready for the next truck."]},
+        {"label": "Swing by Reception", "place": "reception", "anim": "wave", "prop": "none", "lines": ["Hey Pam, ready for lunch?", "Heading back downstairs."]},
+        {"label": "Cool off at cooler", "place": "cooler", "anim": "drink", "prop": "mug", "lines": ["Hot down in the bay today.", "Good water."]}
+      ]
+    }
+  ],
+  "banter": [
+    {"a": "jim-halpert", "b": "dwight-schrute", "lines": ["Question: what kind of bear is best?", "That's a ridiculous question.", "False. Black bear. Bears. Beets. Battlestar Galactica."]},
+    {"a": "michael-scott", "b": "toby-flenderson", "lines": ["Toby, why are you the way that you are?", "I just asked you to sign the memo, Michael.", "I hate so much about the things that you choose to be."]},
+    {"a": "pam-beesly", "b": "jim-halpert", "lines": ["Guess what Dwight put on the microwave?", "A sign about beets?", "Close. A laminated fire-exit map with his face on it."]},
+    {"a": "angela-martin", "b": "kevin-malone", "lines": ["Kevin, did you finish the ledger?", "Almost. Plus keleven.", "A mistake plus keleven is not GAAP compliant!"]},
+    {"a": "stanley-hudson", "b": "michael-scott", "lines": ["Stanley, conference room, five minutes!", "Is it Pretzel Day?", "No... wait — fine, leave the crossword."]},
+    {"a": "kelly-kapoor", "b": "ryan-howard", "lines": ["Ryan, why didn't you reply to my text?", "I was working on WUPHF.com.", "First of all, how dare you?"]},
+    {"a": "darryl-philbin", "b": "michael-scott", "lines": ["Stay away from the baler, Michael.", "Bippity boppity, give me the zoppity!", "Yeah... still no baler."]},
+    {"a": "bob-vance", "b": "phyllis-vance", "lines": ["Bob Vance, Vance Refrigeration.", "Oh Bob, stop, they know who you are.", "You can never tell people too many times."]},
+    {"a": "creed-bratton", "b": "meredith-palmer", "lines": ["What do we even do in this corner?", "Supplier relations and... whatever you do.", "Right. Quabity Assuance."]},
+    {"a": "dwight-schrute", "b": "andy-bernard", "lines": ["Cornell is a fine school for singing.", "It's an Ivy League institution! Ever heard of it?", "False. It is basically a farm with a choir."]},
+    {"a": "oscar-martinez", "b": "angela-martin", "lines": ["Is that a cat purring in your drawer?", "Actually, it's my lumbar cushion.", "Your lumbar cushion just meowed."]},
+    {"a": "michael-scott", "b": "holly-flax", "lines": ["I am Beyonce, always.", "And Yoda I am!", "We are literally soulmates."]}
+  ]
+}
