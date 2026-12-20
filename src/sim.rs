@@ -1,6 +1,6 @@
 use crate::agents::{Agents, Reaction};
 use crate::cast::Cast;
-use crate::layout::{Layout, Place, yaw_towards};
+use crate::layout::{Layout, Place, site_of, yaw_towards};
 use crate::pose::{Anim, Pose, Prop};
 use crate::rng::Rng;
 use glam::Vec2;
@@ -162,13 +162,17 @@ impl World {
         }
     }
 
+    pub fn site(&self, actor: usize) -> usize {
+        site_of(self.layout.desks[self.cast.characters[actor].desk].seat()).unwrap_or_default()
+    }
+
     pub fn act(&mut self, actor: usize, action: usize) -> bool {
         let Some(action) = self.cast.characters[actor].actions.get(action).cloned() else {
             return false;
         };
         let line = self.rng.pick(&action.lines).cloned();
         let duration = line.as_deref().map_or(5.0, reading_time).max(5.5) + 1.0;
-        let task = match self.layout.place(&action.place).copied() {
+        let task = match self.layout.place(&action.place).copied().filter(|place| site_of(place.pos) == Some(self.site(actor))) {
             Some(place) => self.task_at(actor, place, action.anim, duration),
             None => self.task_at_desk(actor, action.anim, duration),
         };
@@ -176,7 +180,7 @@ impl World {
     }
 
     pub fn walk_to_place(&mut self, actor: usize, place: &str) -> bool {
-        let Some(place) = self.layout.place(place).copied() else {
+        let Some(place) = self.layout.place(place).copied().filter(|place| site_of(place.pos) == Some(self.site(actor))) else {
             return false;
         };
         let task = self.task_at(actor, place, Anim::Stand, 3.0);
@@ -184,6 +188,9 @@ impl World {
     }
 
     pub fn walk_to_point(&mut self, actor: usize, point: Vec2) -> bool {
+        if site_of(point) != Some(self.site(actor)) {
+            return false;
+        }
         let target = self.layout.nearest_free(point, &self.claimed(actor));
         let yaw = yaw_towards(self.actors[actor].pos, target);
         let task = Task { target, yaw, ..self.task_at_desk(actor, Anim::Stand, 3.0) };
@@ -415,7 +422,7 @@ impl World {
             .banter
             .iter()
             .filter_map(|banter| Some(([self.find(&banter.a)?, self.find(&banter.b)?], banter.lines.clone())))
-            .filter(|(pair, _)| pair.iter().all(|actor| free.contains(actor)))
+            .filter(|(pair, _)| pair.iter().all(|actor| free.contains(actor)) && self.site(pair[0]) == self.site(pair[1]))
             .collect();
         let Some((speakers, lines)) = self.rng.pick(&ready).cloned() else {
             return;

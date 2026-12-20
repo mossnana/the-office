@@ -1,4 +1,5 @@
-use crate::art::{ROOM, unproject};
+use crate::art::{bounds, unproject};
+use crate::plan::MAIN;
 use egui_wgpu::{Renderer as UiRenderer, RendererOptions, ScreenDescriptor};
 use glam::Vec2;
 
@@ -7,6 +8,7 @@ const NIGHT_BG: wgpu::Color = wgpu::Color { r: 0.055, g: 0.063, b: 0.125, a: 1.0
 
 #[derive(Clone, Copy)]
 pub struct Camera {
+    pub site: usize,
     pub focus: Vec2,
     pub span: f32,
     pub aspect: f32,
@@ -14,7 +16,18 @@ pub struct Camera {
 
 impl Camera {
     pub fn home(aspect: f32) -> Self {
-        Self { focus: ROOM * 0.5, span: (ROOM.x / aspect).max(ROOM.y), aspect }
+        Self::at(MAIN, aspect)
+    }
+
+    pub fn at(site: usize, aspect: f32) -> Self {
+        let (min, max) = bounds(site);
+        let size = max - min;
+        Self { site, focus: (min + max) * 0.5, span: (size.x / aspect).max(size.y), aspect }
+    }
+
+    fn keep_inside(&self, focus: Vec2) -> Vec2 {
+        let (min, max) = bounds(self.site);
+        focus.clamp(min, max)
     }
 
     pub fn to_screen(&self, point: Vec2, size: Vec2) -> Vec2 {
@@ -31,14 +44,14 @@ impl Camera {
 
     pub fn pan(&mut self, from: Vec2, to: Vec2, size: Vec2) {
         let shift = self.to_image(from, size) - self.to_image(to, size);
-        self.focus = (self.focus + shift).clamp(Vec2::ZERO, ROOM);
+        self.focus = self.keep_inside(self.focus + shift);
     }
 
     pub fn zoom(&mut self, factor: f32, around: Vec2, size: Vec2) {
         let before = self.to_image(around, size);
         self.span = (self.span * factor).clamp(220.0, 2200.0);
         let after = self.to_image(around, size);
-        self.focus = (self.focus + before - after).clamp(Vec2::ZERO, ROOM);
+        self.focus = self.keep_inside(self.focus + before - after);
     }
 }
 
@@ -134,7 +147,7 @@ mod tests {
 
     #[test]
     fn floor_and_screen_round_trip() {
-        let camera = Camera { focus: Vec2::new(500.0, 400.0), span: 600.0, aspect: 1.6 };
+        let camera = Camera { site: MAIN, focus: Vec2::new(500.0, 400.0), span: 600.0, aspect: 1.6 };
         let size = Vec2::new(1280.0, 800.0);
         let point = Vec2::new(11.0, 7.5);
         let screen = camera.to_screen(project(point), size);

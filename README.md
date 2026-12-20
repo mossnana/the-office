@@ -29,6 +29,7 @@ Restart open sessions afterwards. Codex also needs `/hooks` once, to trust the n
 | Drag | Pan |
 | Scroll or pinch | Zoom |
 | R | Reset the view |
+| ▲ ▼ or Page Up / Page Down | Move between locations |
 | Esc | Close menus |
 
 Red is working for an agent, yellow is talking or doing an action, green is free.

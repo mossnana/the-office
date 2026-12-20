@@ -1,4 +1,5 @@
 use crate::config::Settings;
+use crate::layout::{SITES, site_of};
 use crate::render::Camera;
 use crate::server::Decision;
 use crate::sim::{Status, World};
@@ -43,6 +44,7 @@ pub enum Command {
     Unpin(usize),
     Decide(u64, Decision),
     ToggleNight,
+    Site(usize),
     SettingsChanged,
 }
 
@@ -126,9 +128,9 @@ pub fn show(ctx: &egui::Context, world: &World, camera: &Camera, state: &mut UiS
         })
         .collect();
     let zoom = (900.0 / camera.span).clamp(0.75, 1.7);
-    tags(ctx, world, state, settings, &heads, zoom);
-    bubbles(ctx, world, &heads, zoom, screen);
-    header(ctx, world, state, settings, &mut commands);
+    tags(ctx, world, camera.site, state, settings, &heads, zoom);
+    bubbles(ctx, world, camera.site, &heads, zoom, screen);
+    header(ctx, world, camera.site, state, settings, &mut commands);
     if state.settings_open {
         settings_panel(ctx, settings, links, &mut commands);
     }
@@ -140,9 +142,9 @@ pub fn show(ctx: &egui::Context, world: &World, camera: &Camera, state: &mut UiS
     commands
 }
 
-fn tags(ctx: &egui::Context, world: &World, state: &UiState, settings: &Settings, heads: &[Pos2], zoom: f32) {
+fn tags(ctx: &egui::Context, world: &World, site: usize, state: &UiState, settings: &Settings, heads: &[Pos2], zoom: f32) {
     let painter = ctx.layer_painter(egui::LayerId::background());
-    for (index, head) in heads.iter().enumerate() {
+    for (index, head) in heads.iter().enumerate().filter(|(index, _)| world.site(*index) == site) {
         let status = world.status(index);
         let picked = state.selected == Some(index) || state.hovered == Some(index);
         let radius = if picked { 6.5 } else { 5.0 } * zoom;
@@ -167,9 +169,9 @@ fn tags(ctx: &egui::Context, world: &World, state: &UiState, settings: &Settings
     }
 }
 
-fn bubbles(ctx: &egui::Context, world: &World, heads: &[Pos2], zoom: f32, screen: Rect) {
+fn bubbles(ctx: &egui::Context, world: &World, site: usize, heads: &[Pos2], zoom: f32, screen: Rect) {
     let painter = ctx.layer_painter(egui::LayerId::background());
-    let mut order: Vec<usize> = (0..heads.len()).filter(|&index| world.actors[index].bubble.is_some()).collect();
+    let mut order: Vec<usize> = (0..heads.len()).filter(|&index| world.site(index) == site && world.actors[index].bubble.is_some()).collect();
     order.sort_by(|a, b| heads[*b].y.total_cmp(&heads[*a].y));
     let mut placed: Vec<Rect> = Vec::new();
     for index in order {
@@ -203,7 +205,16 @@ fn dot(ui: &mut egui::Ui, color: Color32) {
     ui.painter().circle_filled(rect.center(), 5.0, color);
 }
 
-fn header(ctx: &egui::Context, world: &World, state: &mut UiState, settings: &Settings, commands: &mut Vec<Command>) {
+fn arrow_button(ui: &mut egui::Ui, direction: f32) -> egui::Response {
+    let response = ui.add(egui::Button::new("").min_size(vec2(30.0, 26.0)));
+    let center = response.rect.center();
+    let tip = center + vec2(0.0, 5.0 * direction);
+    let base = center.y - 4.0 * direction;
+    ui.painter().add(egui::Shape::convex_polygon(vec![pos2(center.x - 6.0, base), pos2(center.x + 6.0, base), tip], INK, Stroke::NONE));
+    response
+}
+
+fn header(ctx: &egui::Context, world: &World, site: usize, state: &mut UiState, settings: &Settings, commands: &mut Vec<Command>) {
     let logo_id = Id::unique("app_logo");
     let logo = match ctx.data(|data| data.get_temp::<egui::TextureHandle>(logo_id)) {
         Some(handle) => handle,
@@ -235,12 +246,26 @@ fn header(ctx: &egui::Context, world: &World, state: &mut UiState, settings: &Se
                     state.settings_open = !state.settings_open;
                 }
             });
+            ui.horizontal(|ui| {
+                let busy: Vec<usize> = (0..world.actors.len()).filter(|&actor| world.status(actor) == Status::Busy).map(|actor| world.site(actor)).collect();
+                let arrows = [(-1.0, (site + SITES.len() - 1) % SITES.len(), busy.iter().any(|&other| other < site)), (1.0, (site + 1) % SITES.len(), busy.iter().any(|&other| other > site))];
+                for (arrow, target, alert) in arrows {
+                    if arrow_button(ui, arrow).on_hover_text(SITES[target].label).clicked() {
+                        commands.push(Command::Site(target));
+                    }
+                    if alert {
+                        dot(ui, RED);
+                    }
+                }
+                ui.label(title(SITES[site].label));
+                ui.label(small(format!("{}/{}", site + 1, SITES.len())));
+            });
         });
     });
 }
 
 fn settings_panel(ctx: &egui::Context, settings: &mut Settings, links: &Connections, commands: &mut Vec<Command>) {
-    egui::Area::new(Id::unique("settings")).anchor(Align2::LEFT_TOP, vec2(16.0, 78.0)).show(ctx, |ui| {
+    egui::Area::new(Id::unique("settings")).anchor(Align2::LEFT_TOP, vec2(16.0, 116.0)).show(ctx, |ui| {
         card().show(ui, |ui| {
             ui.set_width(320.0);
             let mut changed = ui.checkbox(&mut settings.approvals, "Answer permission requests here").changed();
@@ -349,7 +374,7 @@ fn character_menu(ctx: &egui::Context, world: &World, state: &mut UiState, setti
                     if wide(ui, "Own desk") {
                         commands.push(Command::Home(actor));
                     }
-                    for place in &world.layout.places {
+                    for place in world.layout.places.iter().filter(|place| site_of(place.pos) == Some(world.site(actor))) {
                         if wide(ui, place.label) {
                             commands.push(Command::Walk(actor, place.id));
                         }

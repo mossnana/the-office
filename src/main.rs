@@ -6,7 +6,7 @@ use paper_office::art::{self, Art, PERSON, project};
 use paper_office::cast::Cast;
 use paper_office::config::{self, Settings};
 use paper_office::install::{self, Tool};
-use paper_office::layout::Layout;
+use paper_office::layout::{Layout, SITES};
 use paper_office::payload::{AgentEvent, Signal, shorten};
 use paper_office::render::{Camera, Renderer, UiFrame, find_gpu};
 use paper_office::rng::Rng;
@@ -112,6 +112,11 @@ impl Office {
                     }
                     self.show_next_approval();
                 }
+            }
+            Command::Site(site) => {
+                self.camera = Camera::at(site, self.camera.aspect);
+                self.state.hovered = None;
+                self.deselect();
             }
             Command::ToggleNight => {
                 self.settings.night = !self.settings.night;
@@ -251,6 +256,9 @@ impl Office {
         let scale = size.y / self.camera.span;
         (0..self.world.actors.len())
             .filter_map(|index| {
+                if self.world.site(index) != self.camera.site {
+                    return None;
+                }
                 let actor = &self.world.actors[index];
                 let center = self.camera.to_screen(project(actor.pos) - Vec2::Y * (PERSON * 0.5), size);
                 let offset = (point - center) / scale;
@@ -510,7 +518,13 @@ impl ApplicationHandler<Message> for App {
                     self.dirty = true;
                 }
                 Key::Character("r" | "R") => {
-                    self.office.camera = Camera::home(self.office.camera.aspect);
+                    self.office.camera = Camera::at(self.office.camera.site, self.office.camera.aspect);
+                    self.dirty = true;
+                }
+                Key::Named(key @ (NamedKey::PageUp | NamedKey::PageDown)) => {
+                    let step = if key == NamedKey::PageUp { SITES.len() - 1 } else { 1 };
+                    let site = (self.office.camera.site + step) % SITES.len();
+                    self.office.run(Command::Site(site));
                     self.dirty = true;
                 }
                 _ => {}
@@ -662,7 +676,7 @@ mod snapshot {
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
         });
-        office.camera = Camera::home(width as f32 / height as f32);
+        office.camera = Camera::at(number(6, 0.0) as usize, width as f32 / height as f32);
         office.camera.span = number(3, office.camera.span);
         office.camera.focus.x = number(4, office.camera.focus.x);
         office.camera.focus.y = number(5, office.camera.focus.y);

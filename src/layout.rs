@@ -1,4 +1,5 @@
 use crate::plan::{at, furniture, solids, walls};
+pub use crate::plan::{MAIN, SITES, site_of};
 pub use crate::plan::{DEPTH, WIDTH};
 use glam::Vec2;
 use std::cmp::Reverse;
@@ -58,6 +59,14 @@ fn desk(x: f32, y: f32, yaw: f32) -> Desk {
     Desk { pos: at(x, y), yaw, standing: false }
 }
 
+fn remote_desk(x: f32, z: f32) -> Desk {
+    Desk { pos: Vec2::new(x, z), yaw: 0.0, standing: false }
+}
+
+fn spot(id: &'static str, label: &'static str, x: f32, z: f32, yaw: f32) -> Place {
+    Place { id, label, pos: Vec2::new(x, z), yaw, seated: false }
+}
+
 fn place(id: &'static str, label: &'static str, x: f32, z: f32, yaw: f32, seated: bool) -> Place {
     Place { id, label, pos: at(x, z), yaw, seated }
 }
@@ -79,7 +88,7 @@ impl Layout {
         let desks = vec![
             desk(103.0, 52.0, 0.0),
             desk(52.0, 140.0, -FRAC_PI_2),
-            desk(356.0, 29.0, 0.0),
+            desk(52.0, 182.0, -FRAC_PI_2),
             desk(43.0, 236.0, 0.0),
             desk(76.0, 248.0, -FRAC_PI_2),
             desk(43.0, 260.0, PI),
@@ -88,22 +97,22 @@ impl Layout {
             desk(243.0, 190.0, -FRAC_PI_2),
             desk(220.0, 190.0, FRAC_PI_2),
             desk(232.0, 157.0, 0.0),
-            desk(393.0, 29.0, 0.0),
+            remote_desk(17.0, 38.5),
             desk(242.0, 268.0, FRAC_PI_2),
             desk(152.0, 268.0, FRAC_PI_2),
-            desk(431.0, 29.0, 0.0),
-            desk(469.0, 29.0, 0.0),
-            desk(356.0, 57.0, 0.0),
-            desk(393.0, 57.0, 0.0),
+            remote_desk(23.0, 25.0),
+            remote_desk(27.0, 25.0),
+            remote_desk(31.0, 25.0),
+            remote_desk(29.0, 38.5),
             desk(610.0, 278.0, 0.0),
             desk(620.0, 215.0, FRAC_PI_2),
-            desk(431.0, 57.0, 0.0),
-            desk(469.0, 57.0, 0.0),
-            desk(356.0, 85.0, 0.0),
-            desk(393.0, 85.0, 0.0),
-            desk(431.0, 85.0, 0.0),
-            desk(469.0, 85.0, 0.0),
-            desk(356.0, 111.0, 0.0),
+            desk(556.0, 178.0, 0.0),
+            remote_desk(23.0, 29.0),
+            remote_desk(5.0, 38.5),
+            remote_desk(26.0, 29.0),
+            remote_desk(40.0, 38.5),
+            remote_desk(5.0, 27.0),
+            remote_desk(10.0, 27.0),
         ];
 
         let places = vec![
@@ -132,9 +141,15 @@ impl Layout {
             place("plant", "Office fern", 100.0, 212.0, FRAC_PI_2, false),
             place("annex", "The Annex", 526.0, 190.0, FRAC_PI_2, false),
             place("vending", "Vending machines", 578.0, 32.0, PI, false),
-            place("warehouse_pallet", "Paper box pallet", 320.0, 42.0, PI, false),
-            place("warehouse_rack", "Warehouse shelves", 320.0, 72.0, 0.0, false),
-            place("pallet_jack", "Pallet jack", 320.0, 108.0, 0.0, false),
+            spot("warehouse_pallet", "Paper box pallet", 3.0, 25.6, PI),
+            spot("warehouse_rack", "Warehouse shelves", 7.0, 24.8, PI),
+            spot("pallet_jack", "Pallet jack", 12.0, 29.0, 0.0),
+            spot("corp_table", "Boardroom table", 30.5, 31.2, PI),
+            spot("corp_window", "Skyline window", 26.0, 23.0, PI),
+            spot("nashua_lounge", "Nashua sofa", 2.0, 40.6, 0.0),
+            spot("utica_lounge", "Utica sofa", 14.0, 40.6, 0.0),
+            spot("vance_fridges", "Display fridges", 25.4, 37.0, PI),
+            spot("realty_desk", "Client table", 43.5, 39.0, 0.0),
         ];
 
         let mut blocks: Vec<Block> = desks
@@ -156,7 +171,7 @@ impl Layout {
         let mut walkable = vec![true; COLUMNS * ROWS];
         for (index, cell) in walkable.iter_mut().enumerate() {
             let center = cell_center(index);
-            let in_bounds = center.x > 0.35 && center.y > 0.35 && center.x < WIDTH - 0.35 && center.y < DEPTH - 0.35;
+            let in_bounds = SITES.iter().any(|site| center.cmpgt(site.min + 0.35).all() && center.cmplt(site.max - 0.35).all());
             let blocked = blocks.iter().any(|b| {
                 center.x > b.min.x - BODY
                     && center.x < b.max.x + BODY
@@ -308,13 +323,21 @@ mod tests {
         let layout = Layout::new();
         for (index, desk) in layout.desks.iter().enumerate() {
             assert!(layout.is_walkable(desk.seat()), "desk {index} seat {:?} is blocked", desk.seat());
-            for place in &layout.places {
+            for place in layout.places.iter().filter(|place| site_of(place.pos) == site_of(desk.seat())) {
                 assert!(layout.is_walkable(place.pos), "{} {:?} is blocked", place.id, place.pos);
                 let path = layout.path(desk.seat(), place.pos);
                 assert!(path.is_some(), "desk {index} cannot reach {}", place.id);
                 assert!(path.unwrap().last().unwrap().distance(place.pos) < 0.01);
             }
         }
+    }
+
+    #[test]
+    fn sites_are_not_connected() {
+        let layout = Layout::new();
+        let home = layout.desks[0].seat();
+        assert!(layout.path(home, layout.place("warehouse_rack").unwrap().pos).is_none());
+        assert!(layout.desks.iter().all(|desk| site_of(desk.seat()).is_some()));
     }
 
     #[test]

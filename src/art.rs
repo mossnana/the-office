@@ -1,5 +1,5 @@
 use crate::layout::forward;
-use crate::plan::{DEPTH, ROOMS, WIDTH, Wall, WallKind, furniture, solids, walls};
+use crate::plan::{DEPTH, ROOMS, SITES, Wall, WallKind, furniture, site_of, solids, walls};
 use crate::pose::Prop;
 use crate::render::Camera;
 use crate::sim::{Actor, World};
@@ -13,12 +13,20 @@ const HALF: glam::Vec2 = glam::Vec2::new(32.0, 16.0);
 const MARGIN: f32 = 40.0;
 const BACK_HEIGHT: f32 = 84.0;
 const ORIGIN: glam::Vec2 = glam::Vec2::new(MARGIN + DEPTH * HALF.x, MARGIN + BACK_HEIGHT);
-pub const ROOM: glam::Vec2 = glam::Vec2::new((WIDTH + DEPTH) * HALF.x + MARGIN * 2.0, (WIDTH + DEPTH) * HALF.y + BACK_HEIGHT + MARGIN * 2.0);
 pub const PERSON: f32 = 86.0;
 const DESK_WIDTH: f32 = 80.0;
 
 pub fn project(floor: glam::Vec2) -> glam::Vec2 {
     ORIGIN + glam::Vec2::new(floor.x - floor.y, floor.x + floor.y) * HALF
+}
+
+pub fn bounds(site: usize) -> (glam::Vec2, glam::Vec2) {
+    let (min, max) = (SITES[site].min, SITES[site].max);
+    let left = project(glam::Vec2::new(min.x, max.y)).x;
+    let right = project(glam::Vec2::new(max.x, min.y)).x;
+    let top = project(min).y - BACK_HEIGHT;
+    let bottom = project(max).y;
+    (glam::Vec2::new(left, top) - MARGIN, glam::Vec2::new(right, bottom) + MARGIN)
 }
 
 pub fn unproject(point: glam::Vec2) -> glam::Vec2 {
@@ -242,7 +250,8 @@ pub fn paint(art: &mut Art, ctx: &Context, world: &mut World, camera: &Camera, n
     let painter = ctx.layer_painter(egui::LayerId::background());
     let tint = if night { Color32::from_rgb(150, 156, 196) } else { Color32::WHITE };
 
-    for room in ROOMS {
+    let shown = |point: glam::Vec2| site_of(point) == Some(camera.site);
+    for room in ROOMS.iter().filter(|room| shown((room.min + room.max) * 0.5)) {
         quad(&painter, &view, floor_quad(room.min, room.max, 0.0), shade(room.color, 1.0, night));
         let mut x = room.min.x + 1.0;
         while x < room.max.x {
@@ -250,13 +259,13 @@ pub fn paint(art: &mut Art, ctx: &Context, world: &mut World, camera: &Camera, n
             x += 1.0;
         }
     }
-    let size = glam::Vec2::new(WIDTH, DEPTH);
-    quad(&painter, &view, face(glam::Vec2::new(0.0, DEPTH), size, -16.0, 16.0), shade(0x4a453f, 1.0, night));
-    quad(&painter, &view, face(size, glam::Vec2::new(WIDTH, 0.0), -16.0, 16.0), shade(0x3b3732, 1.0, night));
+    let (min, size) = (SITES[camera.site].min, SITES[camera.site].max);
+    quad(&painter, &view, face(glam::Vec2::new(min.x, size.y), size, -16.0, 16.0), shade(0x4a453f, 1.0, night));
+    quad(&painter, &view, face(size, glam::Vec2::new(size.x, min.y), -16.0, 16.0), shade(0x3b3732, 1.0, night));
 
-    let mut items: Vec<Item> = walls().into_iter().flat_map(pieces).collect();
-    items.extend(solids().into_iter().map(Item::Solid));
-    for piece in furniture() {
+    let mut items: Vec<Item> = walls().into_iter().filter(|wall| shown((wall.from + wall.to) * 0.5)).flat_map(pieces).collect();
+    items.extend(solids().into_iter().filter(|solid| shown((solid.min + solid.max) * 0.5)).map(Item::Solid));
+    for piece in furniture().into_iter().filter(|piece| shown(piece.pos)) {
         if let Some(texture) = art.texture(ctx, piece.sprite) {
             let pixels = texture.resolution_vec2();
             let foot = project(piece.pos);
@@ -267,6 +276,9 @@ pub fn paint(art: &mut Art, ctx: &Context, world: &mut World, camera: &Camera, n
     for (index, actor) in world.actors.iter_mut().enumerate() {
         let character = &world.cast.characters[index];
         let desk = world.layout.desks[character.desk];
+        if !shown(desk.seat()) {
+            continue;
+        }
         let (desk_name, mirrored) = desk_art(desk.yaw);
         if let Some(texture) = art.texture(ctx, desk_name) {
             let foot = project(desk.pos);
@@ -290,7 +302,7 @@ pub fn paint(art: &mut Art, ctx: &Context, world: &mut World, camera: &Camera, n
             Item::Solid(solid) => draw_solid(&painter, &view, solid, night),
         }
     }
-    for room in ROOMS.iter().filter(|room| !room.label.is_empty()) {
+    for room in ROOMS.iter().filter(|room| !room.label.is_empty() && shown((room.min + room.max) * 0.5)) {
         let spot = project(glam::Vec2::new((room.min.x + room.max.x) * 0.5, room.max.y - 0.7));
         let text = painter.layout_no_wrap(room.label.to_owned(), egui::FontId::proportional(view.length(12.0)), Color32::WHITE);
         let rect = egui::Align2::CENTER_CENTER.anchor_size(view.point(spot), text.size());
