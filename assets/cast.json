@@ -6,6 +6,7 @@
       "name": "Michael Scott",
       "role": "Regional Manager",
       "desk": 0,
+      "spotlight": 0.35,
       "look": {"skin": "#efc4a0", "hair": "#26201e", "hair_style": "slick", "top": "#233660", "accent": "#6a3288", "bottom": "#213054", "outfit": "suit", "extras": [], "height": 1.01, "width": 1.0},
       "idle": [
         "That's what she said!",
@@ -21,31 +22,81 @@
         "It's Britney, bitch.",
         "I'm Prison Mike! The worst thing about prison was the Dementors!",
         "I love inside jokes. I'd love to be a part of one someday.",
-        "Dwight, you ignorant slut!"
+        "Dwight, you ignorant slut!",
+        "I'm not a micromanager. Let me watch you read that.",
+        "Today's agenda: me. Any other business? Also me.",
+        "A great leader naps so his people feel trusted.",
+        "I wrote a memo about memos. Please memo me back.",
+        "Is it lunch? It feels emotionally like lunch.",
+        "My door is always open. Because I can't find the stopper.",
+        "I've scheduled a surprise meeting. Act surprised now.",
+        "People ask how I do it. Nobody specific. But they should.",
+        "I rehearsed being humble and I absolutely nailed it.",
+        "If paper could talk, it would thank me.",
+        "Morale is up. I measured it with my heart.",
+        "I don't need a raise. I need applause.",
+        "That plant and I have a mentor relationship.",
+        "Who moved my chair? It was me. Great call, me."
       ],
       "start": [
         "Places, everyone! It's showtime!",
         "I've got a golden ticket idea on this one.",
-        "Time to make the magic happen. Boom. Roasted."
+        "Time to make the magic happen. Boom. Roasted.",
+        "Stand back, the boss is about to contribute.",
+        "Operation Big Deal is a go!",
+        "I work best when everyone is watching. So watch.",
+        "Fingers cracked, tie straightened, let's commerce.",
+        "New task? I was born slightly ready."
       ],
       "done": [
         "That's what she said!",
         "World's Best Boss delivers again.",
-        "And boom goes the dynamite. Dundie worthy!"
+        "And boom goes the dynamite. Dundie worthy!",
+        "Finished! Somebody clap. Start a slow one.",
+        "Nailed it, and only asked for help nine times.",
+        "Put that on the fridge. The good fridge.",
+        "Another triumph. I'll act shocked at the party.",
+        "That's going straight into my memoir."
       ],
       "fail": [
         "NO! GOD! PLEASE! NO! NOOOOOOOOO!",
-        "I hate so much about the things that you choose to be."
+        "I hate so much about the things that you choose to be.",
+        "Okay, who unplugged my success?",
+        "This is a learning moment. For all of you.",
+        "I blame the printer. It knows why.",
+        "Nobody panic. I'm panicking enough for everyone."
       ],
       "ask": [
         "Conference room, five minutes! I need your approval!",
-        "Sign off on this or I'm calling Toby."
+        "Sign off on this or I'm calling Toby.",
+        "I need a yes. A big, warm, supportive yes.",
+        "Approve this and you're my favorite till four.",
+        "Quick huddle! Bring a pen and a positive attitude.",
+        "The boss requires a grown-up. Just for one second."
       ],
       "actions": [
         {"label": "Present a Dundie", "place": "conference_a", "anim": "present", "prop": "dundie", "lines": ["And the Dundie for Bushiest Beaver goes to...", "Welcome to the Dundies! Chili's is the new golf course."]},
         {"label": "Sip World's Best Boss mug", "place": "desk", "anim": "drink", "prop": "mug", "lines": ["Bought it myself at Spencer Gifts.", "Coffee and authority: the breakfast of champions."]},
         {"label": "Ring the sales bell", "place": "bell", "anim": "cheer", "prop": "none", "lines": ["RING-A-DING-DING! Big client energy!", "Everyone gather round, we are basically a family."]},
-        {"label": "Do Prison Mike speech", "place": "sales_aisle", "anim": "point", "prop": "none", "lines": ["Gruel sandwiches. Gruel omelettes. Nothing but gruel.", "Don't drop the soap! *kiss kiss*"]}
+        {"label": "Do Prison Mike speech", "place": "sales_aisle", "anim": "point", "prop": "none", "lines": ["Gruel sandwiches. Gruel omelettes. Nothing but gruel.", "Don't drop the soap! *kiss kiss*"]},
+        {"label": "Call a surprise meeting", "place": "conference_b", "anim": "talk", "prop": "paper", "lines": ["Nobody's in trouble. Except maybe everyone.", "This could've been an email, but emails can't see my face."]},
+        {"label": "Draw a master plan", "place": "whiteboard", "anim": "point", "prop": "none", "lines": ["Step one: paper. Step three: legends.", "The arrows all point to me. That's strategy."]},
+        {"label": "Rehearse award speech", "place": "dundie_shelf", "anim": "bow", "prop": "dundie", "lines": ["I'd like to thank me, for believing in me.", "Please, sit down. No, stay up a bit longer."]},
+        {"label": "Practice magic trick", "place": "sales_aisle", "anim": "magic", "prop": "cards", "lines": ["Is this your card? Is any of these your card?", "I made the quarterly report disappear. Genuinely."]},
+        {"label": "Throw a one-man dance party", "place": "annex", "anim": "dance", "prop": "none", "lines": ["The Annex needed this. Look how not-thrilled they are.", "Five minutes of dancing counts as team building."]},
+        {"label": "Supervise the copier", "place": "copier", "anim": "inspect", "prop": "paper", "lines": ["Copy faster. I believe in you.", "Why are there forty pictures of my elbow?"]},
+        {"label": "Raid the fridge", "place": "fridge", "anim": "inspect", "prop": "none", "lines": ["If it's unlabeled, it's management's.", "Who labels a single grape?"]},
+        {"label": "Microwave something risky", "place": "microwave", "anim": "think", "prop": "none", "lines": ["Foil adds sparkle. That's just science.", "Thirty seconds or thirty minutes. Same buttons."]},
+        {"label": "Host pretzel tasting", "place": "kitchen_table", "anim": "present", "prop": "pretzel", "lines": ["Notes of salt, with a finish of more salt.", "As a food critic, I give it eleven pretzels."]},
+        {"label": "Gossip at the cooler", "place": "cooler", "anim": "drink", "prop": "mug", "lines": ["You didn't hear this from me. But please credit me.", "I can keep a secret. Out loud."]},
+        {"label": "Charm the reception desk", "place": "reception", "anim": "wave", "prop": "none", "lines": ["Any calls for a charismatic visionary?", "If David calls, I'm extremely busy being brilliant."]},
+        {"label": "Greet visitors at the door", "place": "entrance", "anim": "wave", "prop": "none", "lines": ["Welcome to the number one branch in my heart!", "Do you have an appointment? Do you want a friend?"]},
+        {"label": "Test the waiting sofa", "place": "waiting_sofa", "anim": "sleep", "prop": "none", "lines": ["Just inspecting the cushions. With my eyes closed.", "Five more minutes, corporate."]},
+        {"label": "Audit the accountants", "place": "accounting", "anim": "point", "prop": "paper", "lines": ["Show me the numbers. The fun ones.", "If it doesn't add up, add louder."]},
+        {"label": "Inspect Jim and Dwight", "place": "jim_dwight", "anim": "think", "prop": "mug", "lines": ["Play nice. Or play mean where I can enjoy it.", "I love you both. In a ranked order I won't share."]},
+        {"label": "Grab a vending snack", "place": "vending", "anim": "cheer", "prop": "can", "lines": ["B4! The snack of champions!", "It ate my dollar. We're no longer friends."]},
+        {"label": "Gaze out the window", "place": "window", "anim": "think", "prop": "mug", "lines": ["Scranton. So much paper left to sell.", "One day that parking lot will have my statue."]},
+        {"label": "Water the office fern", "place": "plant", "anim": "water", "prop": "none", "lines": ["Grow, my leafy intern.", "You're the only one who lets me finish a story."]}
       ]
     },
     {
@@ -1100,6 +1151,13 @@
     {"a": "creed-bratton", "b": "meredith-palmer", "lines": ["What do we even do in this corner?", "Supplier relations and... whatever you do.", "Right. Quabity Assuance."]},
     {"a": "dwight-schrute", "b": "andy-bernard", "lines": ["Cornell is a fine school for singing.", "It's an Ivy League institution! Ever heard of it?", "False. It is basically a farm with a choir."]},
     {"a": "oscar-martinez", "b": "angela-martin", "lines": ["Is that a cat purring in your drawer?", "Actually, it's my lumbar cushion.", "Your lumbar cushion just meowed."]},
-    {"a": "michael-scott", "b": "holly-flax", "lines": ["I am Beyonce, always.", "And Yoda I am!", "We are literally soulmates."]}
+    {"a": "michael-scott", "b": "holly-flax", "lines": ["I am Beyonce, always.", "And Yoda I am!", "We are literally soulmates."]},
+    {"a": "michael-scott", "b": "jim-halpert", "lines": ["Jim, rate my tie. Be honest, but say ten.", "It's... a strong ten.", "I knew it. Put that in writing."]},
+    {"a": "michael-scott", "b": "dwight-schrute", "lines": ["Dwight, I need a volunteer.", "I accept. What is the danger level?", "It's lunch pickup.", "So, high."]},
+    {"a": "michael-scott", "b": "pam-beesly", "lines": ["Pam, hold my calls.", "You don't have any calls.", "Then hold them gently."]},
+    {"a": "michael-scott", "b": "oscar-martinez", "lines": ["Oscar, explain the budget like I'm five.", "We have less money than you think.", "Now like I'm four."]},
+    {"a": "michael-scott", "b": "kevin-malone", "lines": ["Kevin, what's the secret to your success?", "Snacks.", "Write that down. That's leadership."]},
+    {"a": "michael-scott", "b": "phyllis-vance", "lines": ["Phyllis, we're basically the same age.", "We are not.", "In spirit. I'm the younger spirit."]},
+    {"a": "michael-scott", "b": "ryan-howard", "lines": ["Ryan, call me your mentor.", "Can I call you Michael?", "You can call me Mentor Michael."]}
   ]
 }

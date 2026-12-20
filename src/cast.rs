@@ -18,6 +18,8 @@ pub struct Character {
     pub name: String,
     pub role: String,
     pub desk: usize,
+    #[serde(default)]
+    pub spotlight: f32,
     pub look: Look,
     pub idle: Vec<String>,
     pub start: Vec<String>,

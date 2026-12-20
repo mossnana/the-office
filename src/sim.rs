@@ -402,9 +402,11 @@ impl World {
             .filter(|&index| self.status(index) == Status::Available && !chatting.contains(&index))
             .collect();
         let on_the_move = self.actors.iter().filter(|actor| actor.task.is_some()).count();
-        let Some(&actor) = self.rng.pick(&free) else {
+        let Some(&anyone) = self.rng.pick(&free) else {
             return;
         };
+        let star = free.iter().copied().find(|&index| self.rng.unit() < self.cast.characters[index].spotlight);
+        let actor = star.unwrap_or(anyone);
         let roll = self.rng.unit();
         if !self.lively || on_the_move >= 4 || roll < 0.45 {
             self.say_something(actor);
@@ -524,7 +526,7 @@ mod tests {
     fn every_action_turns_yellow_and_ends_at_home() {
         let actor_count = world().actors.len();
         for actor in 0..actor_count {
-            for action in 0..4 {
+            for action in 0..world().cast.characters[actor].actions.len() {
                 let mut world = world();
                 assert!(world.act(actor, action));
                 run(&mut world, 0.2);

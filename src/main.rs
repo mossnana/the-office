@@ -12,6 +12,7 @@ use paper_office::render::{Camera, Renderer, UiFrame, find_gpu};
 use paper_office::rng::Rng;
 use paper_office::server::{Message, Remote, Server};
 use paper_office::sim::{Pace, Status, World};
+use paper_office::toast::{self, News, Toast};
 use paper_office::ui::{self, Approval, Command, Connections, UiState};
 use serde_json::{Value, json};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -151,8 +152,21 @@ impl Office {
         let reserved = reservations(&ids, &self.settings.pins);
         let offset = self.world.random_offset();
         let now = self.world.now;
+        let key = event.key();
+        let before = self.world.agents.jobs.iter().find(|job| job.key == key).cloned();
         let reactions = self.world.agents.apply(event, now, &reserved, offset);
+        let news = toast::news(event, before.as_ref(), &reactions, &self.world.agents);
         self.world.react(reactions);
+        news.into_iter().for_each(|news| self.announce(news));
+    }
+
+    fn announce(&mut self, news: News) {
+        let character = &self.world.cast.characters[news.actor];
+        let lines = news.kind.lines(character);
+        let spoken = self.world.actors[news.actor].bubble.as_ref().map(|bubble| &bubble.text);
+        let line = spoken.filter(|text| lines.contains(text)).or(lines.first()).cloned().unwrap_or_default();
+        let portrait = self.art.portrait(&self.context, &character.id);
+        self.state.toasts.push(Toast { name: character.name.clone(), line, portrait, shown_at: self.world.now, news });
     }
 
     fn withdraw_approvals(&mut self, event: &AgentEvent) {

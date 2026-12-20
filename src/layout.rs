@@ -87,13 +87,13 @@ impl Layout {
     pub fn new() -> Self {
         let desks = vec![
             desk(103.0, 52.0, 0.0),
-            desk(52.0, 140.0, -FRAC_PI_2),
-            desk(52.0, 182.0, -FRAC_PI_2),
+            desk(139.0, 190.0, FRAC_PI_2),
+            desk(36.0, 125.0, PI),
             desk(43.0, 236.0, 0.0),
             desk(76.0, 248.0, -FRAC_PI_2),
             desk(43.0, 260.0, PI),
             desk(140.0, 157.0, 0.0),
-            desk(151.0, 190.0, FRAC_PI_2),
+            desk(151.0, 190.0, -FRAC_PI_2),
             desk(243.0, 190.0, -FRAC_PI_2),
             desk(220.0, 190.0, FRAC_PI_2),
             desk(232.0, 157.0, 0.0),
@@ -120,21 +120,21 @@ impl Layout {
             place("dundie_shelf", "Dundie Awards shelf", 138.0, 30.0, PI, false),
             place("conference_a", "Conference table, left", 178.0, 48.0, FRAC_PI_2, false),
             place("conference_b", "Conference table, right", 280.0, 48.0, -FRAC_PI_2, false),
-            place("whiteboard", "Task whiteboard", 276.0, 26.0, FRAC_PI_2, false),
+            place("whiteboard", "Task whiteboard", 207.0, 14.0, FRAC_PI_2, false),
             place("coffee", "Coffee maker", 556.0, 34.0, PI, false),
             place("microwave", "Kitchen microwave", 376.0, 152.0, PI, false),
             place("fridge", "Kitchen fridge", 320.0, 160.0, PI, false),
             place("kitchen_table", "Kitchen table", 408.0, 168.0, FRAC_PI_2, false),
             place("cooler", "Water cooler", 282.0, 112.0, FRAC_PI_2, false),
             place("bell", "Manager's door bell", 100.0, 112.0, PI, false),
-            place("reception", "Reception desk", 40.0, 116.0, 0.0, false),
-            place("entrance", "Front entrance", 28.0, 140.0, FRAC_PI_2, false),
+            place("reception", "Reception desk", 36.0, 108.0, 0.0, false),
+            place("entrance", "Front entrance", 36.0, 42.0, 0.0, false),
             place("waiting_sofa", "Waiting area sofa", 40.0, 82.0, -FRAC_PI_2, false),
             place("accounting", "Accounting nook", 108.0, 286.0, 0.0, false),
             place("sales_aisle", "Sales bullpen", 182.0, 190.0, 0.3, false),
             place("jim_dwight", "Between Jim & Dwight", 116.0, 174.0, 0.0, false),
             place("creed_corner", "QA corner", 284.0, 270.0, -FRAC_PI_2, false),
-            place("copier", "Copier / printer", 276.0, 236.0, FRAC_PI_2, false),
+            place("copier", "Copier / printer", 74.0, 190.0, FRAC_PI_2, false),
             place("notice", "Safety board", 28.0, 190.0, -FRAC_PI_2, false),
             place("cabinets", "Filing cabinets", 28.0, 210.0, -FRAC_PI_2, false),
             place("window", "Scranton window", 96.0, 14.0, PI, false),
@@ -315,7 +315,7 @@ mod tests {
         let cast = Cast::built_in();
         assert_eq!(cast.validate(&layout), Ok(()));
         assert_eq!(cast.characters.len(), 27);
-        assert!(cast.characters.iter().all(|c| c.actions.len() == 4 && c.idle.len() >= 6));
+        assert!(cast.characters.iter().all(|c| c.actions.len() >= 4 && c.idle.len() >= 6));
     }
 
     #[test]

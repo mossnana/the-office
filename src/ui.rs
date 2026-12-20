@@ -3,16 +3,17 @@ use crate::layout::{SITES, site_of};
 use crate::render::Camera;
 use crate::server::Decision;
 use crate::sim::{Status, World};
+use crate::toast::{self, Toast};
 use egui::{Align2, Color32, CornerRadius, FontId, Frame, Id, Margin, Pos2, Rect, RichText, Stroke, Vec2, pos2, vec2};
 use std::sync::mpsc::Sender;
 
-const INK: Color32 = Color32::from_rgb(58, 46, 44);
-const SOFT: Color32 = Color32::from_rgb(128, 112, 104);
+pub(crate) const INK: Color32 = Color32::from_rgb(58, 46, 44);
+pub(crate) const SOFT: Color32 = Color32::from_rgb(128, 112, 104);
 const PAPER: Color32 = Color32::from_rgb(255, 252, 244);
 const ACCENT: Color32 = Color32::from_rgb(198, 95, 70);
-const GREEN: Color32 = Color32::from_rgb(76, 175, 98);
-const YELLOW: Color32 = Color32::from_rgb(244, 188, 48);
-const RED: Color32 = Color32::from_rgb(224, 72, 62);
+pub(crate) const GREEN: Color32 = Color32::from_rgb(76, 175, 98);
+pub(crate) const YELLOW: Color32 = Color32::from_rgb(244, 188, 48);
+pub(crate) const RED: Color32 = Color32::from_rgb(224, 72, 62);
 
 pub struct Approval {
     pub id: u64,
@@ -33,6 +34,7 @@ pub struct UiState {
     pub settings_open: bool,
     pub hovered: Option<usize>,
     pub notice: Option<(String, f64)>,
+    pub toasts: Vec<Toast>,
 }
 
 pub enum Command {
@@ -138,6 +140,7 @@ pub fn show(ctx: &egui::Context, world: &World, camera: &Camera, state: &mut UiS
     if let Some(actor) = state.selected {
         character_menu(ctx, world, state, settings, actor, heads[actor], screen, &mut commands);
     }
+    toast::show(ctx, &mut state.toasts, world.now);
     footer(ctx, world, state);
     commands
 }
@@ -382,11 +385,13 @@ fn character_menu(ctx: &egui::Context, world: &World, state: &mut UiState, setti
                 });
                 return;
             }
-            for (index, action) in character.actions.iter().enumerate() {
-                if wide(ui, &action.label) {
-                    commands.push(Command::Act(actor, index));
+            egui::ScrollArea::vertical().id_salt("actions").max_height(230.0).show(ui, |ui| {
+                for (index, action) in character.actions.iter().enumerate() {
+                    if wide(ui, &action.label) {
+                        commands.push(Command::Act(actor, index));
+                    }
                 }
-            }
+            });
             ui.separator();
             if wide(ui, "Say something") {
                 commands.push(Command::Say(actor));
@@ -416,7 +421,8 @@ fn footer(ctx: &egui::Context, world: &World, state: &UiState) {
         (Some((text, _)), _) => text.clone(),
         _ => return,
     };
-    egui::Area::new(Id::unique("footer")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0)).interactable(false).show(ctx, |ui| {
+    let lift = toast::reserved_height(ctx.content_rect(), state.toasts.len());
+    egui::Area::new(Id::unique("footer")).anchor(Align2::CENTER_BOTTOM, vec2(0.0, -18.0 - lift)).interactable(false).show(ctx, |ui| {
         card().fill(ACCENT).show(ui, |ui| ui.label(RichText::new(text).color(Color32::WHITE).size(14.0)));
     });
 }

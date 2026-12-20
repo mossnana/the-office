@@ -34,6 +34,10 @@ Restart open sessions afterwards. Codex also needs `/hooks` once, to trust the n
 
 Red is working for an agent, yellow is talking or doing an action, green is free.
 
+## Notifications
+
+When an agent session starts or finishes a job, its character pops up in a dialogue box at the bottom of the window. Boxes stack, oldest in front, and each one stays until you press **Got it**. Helper agents do not raise a box.
+
 ## Webhook
 
 The server listens on `127.0.0.1` only. The port and token are in `server.json` in the data folder and the token changes at every start. Send it as `Authorization: Bearer <token>`.

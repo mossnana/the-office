@@ -58,6 +58,10 @@ fn decode(bytes: &[u8]) -> Option<egui::ColorImage> {
 }
 
 impl Art {
+    pub fn portrait(&mut self, ctx: &Context, id: &str) -> Option<TextureHandle> {
+        self.texture(ctx, &format!("{id}-front-left"))
+    }
+
     fn texture(&mut self, ctx: &Context, name: &str) -> Option<TextureHandle> {
         if let Some(texture) = self.textures.get(name) {
             return Some(texture.clone());
@@ -269,8 +273,8 @@ pub fn paint(art: &mut Art, ctx: &Context, world: &mut World, camera: &Camera, n
         if let Some(texture) = art.texture(ctx, piece.sprite) {
             let pixels = texture.resolution_vec2();
             let foot = project(piece.pos);
-            let anchor = if piece.sprite.starts_with("desk-") { 0.76 } else { 0.86 };
-            items.push(Item::Sprite(Sprite { size: sized(&texture, piece.width * pixels.y / pixels.x), texture, foot, anchor, mirrored: false, angle: 0.0, depth: foot.y }));
+            let anchor = if piece.sprite.starts_with("desk-") { 0.76 } else if piece.mirrored { 0.71 } else { 0.86 };
+            items.push(Item::Sprite(Sprite { size: sized(&texture, piece.width * pixels.y / pixels.x), texture, foot, anchor, mirrored: piece.mirrored, angle: 0.0, depth: foot.y }));
         }
     }
     for (index, actor) in world.actors.iter_mut().enumerate() {

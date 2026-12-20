@@ -11,4 +11,5 @@ pub mod render;
 pub mod rng;
 pub mod server;
 pub mod sim;
+pub mod toast;
 pub mod ui;

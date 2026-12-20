@@ -64,6 +64,7 @@ pub struct Furniture {
     pub pos: Vec2,
     pub width: f32,
     pub footprint: Vec2,
+    pub mirrored: bool,
 }
 
 pub struct Solid {
@@ -119,7 +120,7 @@ pub fn walls() -> Vec<Wall> {
     let mut walls = Vec::new();
     let w = &mut walls;
     run(w, Back, at(16.0, 4.0), at(636.0, 4.0), &[]);
-    run(w, Back, at(16.0, 4.0), at(16.0, 298.0), &[(at(0.0, 126.0).y, at(0.0, 154.0).y)]);
+    run(w, Back, at(16.0, 4.0), at(16.0, 298.0), &[]);
     run(w, Inner, at(16.0, 55.0), at(55.0, 55.0), &[(at(24.0, 0.0).x, at(48.0, 0.0).x)]);
     run(w, Inner, at(55.0, 4.0), at(55.0, 95.0), &[]);
     run(w, Inner, at(150.0, 4.0), at(150.0, 95.0), &[]);
@@ -147,12 +148,12 @@ const fn at_corner(x: f32, z: f32) -> Vec2 {
 }
 
 fn item(sprite: &'static str, x: f32, y: f32, width: f32, footprint_x: f32, footprint_z: f32) -> Furniture {
-    Furniture { sprite, pos: at(x, y), width, footprint: Vec2::new(footprint_x, footprint_z) }
+    Furniture { sprite, pos: at(x, y), width, footprint: Vec2::new(footprint_x, footprint_z), mirrored: false }
 }
 
 pub fn furniture() -> Vec<Furniture> {
     vec![
-        item("room-meeting-table", 228.0, 48.0, 180.0, 5.0, 1.8),
+        Furniture { mirrored: true, ..item("room-meeting-table", 227.5, 49.5, 180.0, 5.0, 1.8) },
         item("room-meeting-chair-front-right", 196.0, 26.0, 28.0, 0.0, 0.0),
         item("room-meeting-chair-front-right", 218.0, 26.0, 28.0, 0.0, 0.0),
         item("room-meeting-chair-front-right", 240.0, 26.0, 28.0, 0.0, 0.0),
@@ -161,7 +162,7 @@ pub fn furniture() -> Vec<Furniture> {
         item("room-meeting-chair-rear-left", 218.0, 72.0, 28.0, 0.0, 0.0),
         item("room-meeting-chair-rear-left", 240.0, 72.0, 28.0, 0.0, 0.0),
         item("room-meeting-chair-rear-left", 262.0, 72.0, 28.0, 0.0, 0.0),
-        item("room-whiteboard-mobile", 290.0, 16.0, 60.0, 1.2, 0.6),
+        item("room-whiteboard-mobile", 228.0, 14.0, 60.0, 1.2, 0.6),
         item("room-vending-machine", 556.0, 16.0, 52.0, 1.0, 0.9),
         item("room-vending-machine", 574.0, 16.0, 52.0, 1.0, 0.9),
         item("room-cafe-table", 592.0, 56.0, 52.0, 1.0, 1.0),
@@ -170,7 +171,7 @@ pub fn furniture() -> Vec<Furniture> {
         item("room-cafe-chair-front-left", 592.0, 34.0, 26.0, 0.0, 0.0),
         item("room-cafe-chair-rear-right", 592.0, 80.0, 26.0, 0.0, 0.0),
         item("room-water-cooler", 296.0, 110.0, 28.0, 0.6, 0.6),
-        item("room-printer", 294.0, 235.0, 46.0, 1.0, 1.0),
+        item("room-printer", 92.0, 190.0, 46.0, 1.0, 1.0),
         item("room-fridge", 318.0, 142.0, 42.0, 0.9, 0.9),
         item("room-kitchen-counter", 364.0, 139.0, 84.0, 2.4, 0.8),
         item("room-cafe-table", 436.0, 158.0, 56.0, 1.4, 1.4),
@@ -179,29 +180,29 @@ pub fn furniture() -> Vec<Furniture> {
         item("room-money-tree", 622.0, 120.0, 34.0, 0.7, 0.7),
         item("prop-paper-box", 320.0, 20.0, 34.0, 0.9, 0.9),
         item("prop-dundie", 140.0, 14.0, 18.0, 0.4, 0.4),
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(1.2, 24.0), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(2.3, 24.0), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(3.4, 24.0), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(1.2, 31.5), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(2.3, 31.5), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(13.0, 31.5), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(14.2, 31.5), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "room-water-cooler", pos: Vec2::new(15.0, 23.0), width: 28.0, footprint: Vec2::splat(0.6) },
-        Furniture { sprite: "room-snake-plant", pos: Vec2::new(19.8, 22.8), width: 30.0, footprint: Vec2::splat(0.6) },
-        Furniture { sprite: "room-money-tree", pos: Vec2::new(34.2, 32.2), width: 36.0, footprint: Vec2::splat(0.7) },
-        Furniture { sprite: "room-vending-machine", pos: Vec2::new(34.0, 23.0), width: 52.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "room-whiteboard-mobile", pos: Vec2::new(24.0, 22.8), width: 60.0, footprint: Vec2::splat(0.6) },
-        Furniture { sprite: "room-monstera-plant", pos: Vec2::new(0.8, 35.8), width: 34.0, footprint: Vec2::splat(0.7) },
-        Furniture { sprite: "room-water-cooler", pos: Vec2::new(9.2, 35.8), width: 28.0, footprint: Vec2::splat(0.6) },
-        Furniture { sprite: "room-snake-plant", pos: Vec2::new(12.8, 35.8), width: 30.0, footprint: Vec2::splat(0.6) },
-        Furniture { sprite: "room-printer", pos: Vec2::new(21.0, 36.0), width: 46.0, footprint: Vec2::splat(1.0) },
-        Furniture { sprite: "room-fridge", pos: Vec2::new(24.8, 35.8), width: 42.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "room-fridge", pos: Vec2::new(26.0, 35.8), width: 42.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "prop-paper-box", pos: Vec2::new(33.0, 42.0), width: 34.0, footprint: Vec2::splat(0.9) },
-        Furniture { sprite: "room-money-tree", pos: Vec2::new(36.8, 35.8), width: 36.0, footprint: Vec2::splat(0.7) },
-        Furniture { sprite: "room-cafe-table", pos: Vec2::new(43.5, 40.5), width: 52.0, footprint: Vec2::splat(1.0) },
-        Furniture { sprite: "room-cafe-chair-front-left", pos: Vec2::new(42.3, 40.5), width: 26.0, footprint: Vec2::splat(0.0) },
-        Furniture { sprite: "room-meeting-table", pos: Vec2::new(30.5, 29.5), width: 150.0, footprint: Vec2::new(3.6, 1.6) },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(1.2, 24.0), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(2.3, 24.0), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(3.4, 24.0), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(1.2, 31.5), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(2.3, 31.5), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(13.0, 31.5), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(14.2, 31.5), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "room-water-cooler", pos: Vec2::new(15.0, 23.0), width: 28.0, footprint: Vec2::splat(0.6), mirrored: false },
+        Furniture { sprite: "room-snake-plant", pos: Vec2::new(19.8, 22.8), width: 30.0, footprint: Vec2::splat(0.6), mirrored: false },
+        Furniture { sprite: "room-money-tree", pos: Vec2::new(34.2, 32.2), width: 36.0, footprint: Vec2::splat(0.7), mirrored: false },
+        Furniture { sprite: "room-vending-machine", pos: Vec2::new(34.0, 23.0), width: 52.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "room-whiteboard-mobile", pos: Vec2::new(24.0, 22.8), width: 60.0, footprint: Vec2::splat(0.6), mirrored: false },
+        Furniture { sprite: "room-monstera-plant", pos: Vec2::new(0.8, 35.8), width: 34.0, footprint: Vec2::splat(0.7), mirrored: false },
+        Furniture { sprite: "room-water-cooler", pos: Vec2::new(9.2, 35.8), width: 28.0, footprint: Vec2::splat(0.6), mirrored: false },
+        Furniture { sprite: "room-snake-plant", pos: Vec2::new(12.8, 35.8), width: 30.0, footprint: Vec2::splat(0.6), mirrored: false },
+        Furniture { sprite: "room-printer", pos: Vec2::new(21.0, 36.0), width: 46.0, footprint: Vec2::splat(1.0), mirrored: false },
+        Furniture { sprite: "room-fridge", pos: Vec2::new(24.8, 35.8), width: 42.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "room-fridge", pos: Vec2::new(26.0, 35.8), width: 42.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "prop-paper-box", pos: Vec2::new(33.0, 42.0), width: 34.0, footprint: Vec2::splat(0.9), mirrored: false },
+        Furniture { sprite: "room-money-tree", pos: Vec2::new(36.8, 35.8), width: 36.0, footprint: Vec2::splat(0.7), mirrored: false },
+        Furniture { sprite: "room-cafe-table", pos: Vec2::new(43.5, 40.5), width: 52.0, footprint: Vec2::splat(1.0), mirrored: false },
+        Furniture { sprite: "room-cafe-chair-front-left", pos: Vec2::new(42.3, 40.5), width: 26.0, footprint: Vec2::splat(0.0), mirrored: false },
+        Furniture { sprite: "room-meeting-table", pos: Vec2::new(30.5, 29.5), width: 150.0, footprint: Vec2::new(3.6, 1.6), mirrored: false },
     ]
 }
 
