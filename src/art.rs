@@ -50,7 +50,7 @@ fn decode(bytes: &[u8]) -> Option<egui::ColorImage> {
     match info.color_type {
         png::ColorType::Rgba => Some(egui::ColorImage::from_rgba_unmultiplied(size, data)),
         png::ColorType::GrayscaleAlpha => {
-            let rgba: Vec<u8> = data.chunks_exact(2).flat_map(|p| [p[0], p[0], p[0], p[1]]).collect();
+            let rgba: Vec<u8> = data.as_chunks::<2>().0.iter().flat_map(|p| [p[0], p[0], p[0], p[1]]).collect();
             Some(egui::ColorImage::from_rgba_unmultiplied(size, &rgba))
         }
         _ => None,

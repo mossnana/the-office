@@ -2,6 +2,10 @@ use std::fmt::Write;
 use std::path::Path;
 
 fn main() {
+    println!("cargo::rerun-if-changed=assets/app.ico");
+    if std::env::var("CARGO_CFG_TARGET_OS").is_ok_and(|os| os == "windows") {
+        embed_resource::compile("assets/app.rc", embed_resource::NONE).manifest_optional().expect("assets/app.rc compiles");
+    }
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/art");
     println!("cargo::rerun-if-changed={}", root.display());
     let mut names: Vec<String> = std::fs::read_dir(&root)

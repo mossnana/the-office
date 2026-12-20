@@ -36,6 +36,9 @@ wgpu = { version = "30.0", default-features = false, features = ["metal"] }
 [target.'cfg(windows)'.dependencies]
 wgpu = { version = "30.0", default-features = false, features = ["dx12", "vulkan"] }
 
+[build-dependencies]
+embed-resource = "3"
+
 [profile.dev]
 opt-level = 1
 

@@ -303,6 +303,11 @@ impl App {
             .with_window_icon(icon)
             .with_inner_size(LogicalSize::new(1280.0, 800.0))
             .with_min_inner_size(LogicalSize::new(760.0, 520.0));
+        #[cfg(windows)]
+        let attributes = {
+            use winit::platform::windows::{IconExtWindows, WindowAttributesExtWindows};
+            attributes.with_taskbar_icon(winit::window::Icon::from_resource(1, None).ok())
+        };
         let window = Arc::new(event_loop.create_window(attributes).map_err(|error| error.to_string())?);
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let surface = instance.create_surface(window.clone()).map_err(|error| error.to_string())?;
