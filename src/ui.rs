@@ -125,7 +125,7 @@ pub fn show(ctx: &egui::Context, world: &World, camera: &Camera, state: &mut UiS
             pos2(point.x, point.y)
         })
         .collect();
-    let zoom = (20.0 / camera.span).clamp(0.75, 1.7);
+    let zoom = (900.0 / camera.span).clamp(0.75, 1.7);
     tags(ctx, world, state, settings, &heads, zoom);
     bubbles(ctx, world, &heads, zoom, screen);
     header(ctx, world, state, settings, &mut commands);

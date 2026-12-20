@@ -1,6 +1,6 @@
 # The Office — Dunder Mifflin Scranton
 
-A small 3D isometric desktop office for Windows and macOS featuring all 27 characters from *The Office (US)* at Dunder Mifflin Scranton Branch. Characters turn red when Claude Code or Codex gives them work, yellow when talking or acting, and green when available.
+A small 2D isometric desktop office for Windows and macOS featuring all 27 characters from *The Office (US)* at Dunder Mifflin Scranton Branch. Characters turn red when Claude Code or Codex gives them work, yellow when talking or acting, and green when available.
 
 ## Run
 

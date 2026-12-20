@@ -16,15 +16,14 @@ name = "paper-office-hook"
 path = "src/bin/paper-office-hook.rs"
 
 [features]
-snapshot = ["dep:png"]
+snapshot = []
 
 [dependencies]
-bytemuck = { version = "1.25", features = ["derive"] }
 egui = { version = "0.38.1", default-features = false, features = ["default_fonts"] }
 egui-wgpu = { version = "0.38.1", default-features = false }
 egui-winit = { version = "0.38.1", default-features = false, features = ["clipboard"] }
-glam = { version = "0.34.3", features = ["bytemuck"] }
-png = { version = "0.18", optional = true }
+glam = "0.34.3"
+png = "0.18"
 pollster = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }

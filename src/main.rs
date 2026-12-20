@@ -2,22 +2,18 @@
 
 use glam::Vec2;
 use paper_office::agents::reservations;
+use paper_office::art::{self, Art, PERSON, project};
 use paper_office::cast::Cast;
 use paper_office::config::{self, Settings};
-use paper_office::figure::{Draw, Figure, build_prop};
 use paper_office::install::{self, Tool};
 use paper_office::layout::Layout;
-use paper_office::mesh::Mesh;
 use paper_office::payload::{AgentEvent, Signal, shorten};
-use paper_office::pose::{PROPS, Prop};
 use paper_office::render::{Camera, Renderer, UiFrame, find_gpu};
 use paper_office::rng::Rng;
-use paper_office::scene;
 use paper_office::server::{Message, Remote, Server};
 use paper_office::sim::{Pace, Status, World};
 use paper_office::ui::{self, Approval, Command, Connections, UiState};
 use serde_json::{Value, json};
-use std::ops::Range;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -30,8 +26,7 @@ use winit::window::{CursorIcon, Window, WindowId};
 
 struct Office {
     world: World,
-    figures: Vec<Figure>,
-    props: Vec<(Prop, Range<u32>)>,
+    art: Art,
     settings: Settings,
     state: UiState,
     approvals: Vec<Approval>,
@@ -42,18 +37,16 @@ struct Office {
 }
 
 impl Office {
-    fn new(mesh: &mut Mesh, settings: Settings) -> Self {
+    fn new(settings: Settings) -> Self {
         let layout = Layout::new();
         let cast = Cast::load(&layout);
-        let figures = cast.characters.iter().map(|character| Figure::build(mesh, &character.look)).collect();
-        let props = PROPS.into_iter().map(|prop| (prop, build_prop(mesh, prop))).collect();
         let mut world = World::new(cast, layout, Rng::from_clock());
         world.lively = settings.lively;
         let context = egui::Context::default();
         ui::setup(&context);
         let hook = std::env::current_exe().unwrap_or_default().with_file_name(format!("paper-office-hook{}", std::env::consts::EXE_SUFFIX));
         let links = Connections { port: None, claude: false, codex: false, hook_path: hook.to_string_lossy().into_owned() };
-        Self { world, figures, props, settings, state: UiState::default(), approvals: Vec::new(), links, camera: Camera::home(1.6), context, approvals_enabled: Arc::default() }
+        Self { world, art: Art::default(), settings, state: UiState::default(), approvals: Vec::new(), links, camera: Camera::home(1.6), context, approvals_enabled: Arc::default() }
     }
 
     fn refresh_links(&mut self) {
@@ -75,27 +68,11 @@ impl Office {
         self.world.react(reactions);
     }
 
-    fn draws(&mut self, screens: &[Range<u32>; 2]) -> Vec<Draw> {
-        let mut draws = Vec::with_capacity(160);
-        for (index, figure) in self.figures.iter().enumerate() {
-            let actor = &mut self.world.actors[index];
-            let prop = self.props.iter().find(|(prop, _)| *prop == actor.prop).map(|(_, range)| range.clone());
-            actor.head = figure.place(actor.pos, actor.yaw, &actor.pose, prop, &mut draws) + glam::Vec3::Y * 0.18;
-        }
-        for index in 0..self.figures.len() {
-            let desk = self.world.layout.desks[self.world.cast.characters[index].desk];
-            if self.world.agents.is_working(index) && !desk.standing {
-                let variant = (self.world.now * 1.5) as usize % 2;
-                draws.push((screens[variant].clone(), scene::screen_matrix(desk.pos, desk.yaw)));
-            }
-        }
-        draws
-    }
-
     fn interface(&mut self, input: egui::RawInput) -> egui::FullOutput {
         let context = self.context.clone();
         let mut commands = Vec::new();
         let output = context.run_pass(input, |ctx| {
+            art::paint(&mut self.art, ctx, &mut self.world, &self.camera, self.settings.night);
             commands.extend(ui::show(ctx, &self.world, &self.camera, &mut self.state, &self.approvals, &mut self.settings, &self.links));
         });
         commands.into_iter().for_each(|command| self.run(command));
@@ -275,12 +252,11 @@ impl Office {
         (0..self.world.actors.len())
             .filter_map(|index| {
                 let actor = &self.world.actors[index];
-                let height = if actor.is_seated() { 0.75 } else { 0.85 };
-                let center = self.camera.to_screen(glam::vec3(actor.pos.x, height, actor.pos.y), size);
+                let center = self.camera.to_screen(project(actor.pos) - Vec2::Y * (PERSON * 0.5), size);
                 let offset = (point - center) / scale;
                 let tag = self.camera.to_screen(actor.head, size);
                 let on_tag = (point.x - tag.x).abs() < 34.0 && (point.y - tag.y).abs() < 11.0;
-                let on_body = offset.x.abs() < 0.36 && offset.y.abs() < 0.8;
+                let on_body = offset.x.abs() < PERSON * 0.2 && offset.y.abs() < PERSON * 0.5;
                 (on_tag || on_body).then_some((index, offset.length()))
             })
             .min_by(|a, b| a.1.total_cmp(&b.1))
@@ -298,7 +274,6 @@ struct Graphics {
 
 struct App {
     office: Office,
-    mesh: Option<Mesh>,
     graphics: Option<Graphics>,
     server: Option<Server>,
     failure: Option<String>,
@@ -330,9 +305,7 @@ impl App {
         config.format = capabilities.formats.iter().copied().find(|format| !format.is_srgb()).unwrap_or(config.format);
         config.present_mode = wgpu::PresentMode::Fifo;
         config.desired_maximum_frame_latency = 1;
-        let mut mesh = self.mesh.take().ok_or("the window was already opened")?;
-        let scene = scene::build(&mut mesh, &self.office.world.layout);
-        let renderer = Renderer::new(&adapter, config.format, mesh, scene)?;
+        let renderer = Renderer::new(&adapter, config.format)?;
         surface.configure(&renderer.device, &config);
         let input = egui_winit::State::new(
             self.office.context.clone(),
@@ -372,7 +345,6 @@ impl App {
         };
         self.dirty = false;
         self.last_frame = Instant::now();
-        let draws = self.office.draws(graphics.renderer.screens());
         let input = graphics.input.take_egui_input(&graphics.window);
         let output = self.office.interface(input);
         graphics.input.handle_platform_output(&graphics.window, output.platform_output);
@@ -403,7 +375,7 @@ impl App {
             return;
         };
         let view = texture.texture.create_view(&Default::default());
-        graphics.renderer.draw(&view, (graphics.config.width, graphics.config.height), &self.office.camera, &draws, self.office.settings.night, frame);
+        graphics.renderer.draw(&view, (graphics.config.width, graphics.config.height), self.office.settings.night, frame);
         graphics.window.pre_present_notify();
         graphics.renderer.queue.present(texture);
     }
@@ -630,18 +602,16 @@ fn show_failure(_: &str) {}
 
 fn main() {
     let settings = config::load_settings();
-    let mut mesh = Mesh::default();
-    let office = Office::new(&mut mesh, settings);
+    let office = Office::new(settings);
     #[cfg(feature = "snapshot")]
     if std::env::args().nth(1).as_deref() == Some("--snapshot") {
-        snapshot::run(office, mesh);
+        snapshot::run(office);
         return;
     }
     let event_loop = EventLoop::<Message>::with_user_event().build().expect("the window system is available");
     let server = start_server(&office.settings, event_loop.create_proxy());
     let mut app = App {
         office,
-        mesh: Some(mesh),
         graphics: None,
         server,
         failure: None,
@@ -673,17 +643,15 @@ fn main() {
 mod snapshot {
     use super::*;
 
-    pub fn run(mut office: Office, mut mesh: Mesh) {
+    pub fn run(mut office: Office) {
         let arguments: Vec<String> = std::env::args().skip(2).collect();
         let number = |index: usize, fallback: f32| arguments.get(index).and_then(|value| value.parse().ok()).unwrap_or(fallback);
         let mode = arguments.get(1).map_or("calm", String::as_str).to_owned();
         let (width, height) = (2048u32, 1280u32);
-        let scene = scene::build(&mut mesh, &office.world.layout);
-        println!("{} vertices, {} triangles", mesh.vertices.len(), mesh.indices.len() / 3);
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let adapter = find_gpu(&instance, None).expect("a GPU");
         let format = wgpu::TextureFormat::Rgba8Unorm;
-        let mut renderer = Renderer::new(&adapter, format, mesh, scene).expect("a renderer");
+        let mut renderer = Renderer::new(&adapter, format).expect("a renderer");
         let texture = renderer.device.create_texture(&wgpu::TextureDescriptor {
             label: None,
             size: wgpu::Extent3d { width, height, depth_or_array_layers: 1 },
@@ -697,7 +665,7 @@ mod snapshot {
         office.camera = Camera::home(width as f32 / height as f32);
         office.camera.span = number(3, office.camera.span);
         office.camera.focus.x = number(4, office.camera.focus.x);
-        office.camera.focus.z = number(5, office.camera.focus.z);
+        office.camera.focus.y = number(5, office.camera.focus.y);
         if mode == "night" {
             office.settings.night = true;
             demo(&mut office);
@@ -711,7 +679,6 @@ mod snapshot {
         }
         let size = egui::vec2(width as f32 * 0.5, height as f32 * 0.5);
         for _ in 0..3 {
-            let draws = office.draws(renderer.screens());
             let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, size)), ..Default::default() };
             input.viewports.entry(egui::ViewportId::ROOT).or_default().native_pixels_per_point = Some(2.0);
             let output = office.interface(input);
@@ -720,7 +687,7 @@ mod snapshot {
                 textures: output.textures_delta,
                 pixels_per_point: output.pixels_per_point,
             };
-            renderer.draw(&texture.create_view(&Default::default()), (width, height), &office.camera, &draws, office.settings.night, frame);
+            renderer.draw(&texture.create_view(&Default::default()), (width, height), office.settings.night, frame);
         }
         save(&renderer, &texture, width, height, &arguments[0]);
     }

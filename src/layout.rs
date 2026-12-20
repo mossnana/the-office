@@ -1,15 +1,15 @@
+use crate::plan::{at, furniture, solids, walls};
+pub use crate::plan::{DEPTH, WIDTH};
 use glam::Vec2;
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 use std::f32::consts::{FRAC_PI_2, PI};
 
-pub const WIDTH: f32 = 28.0;
-pub const DEPTH: f32 = 18.0;
 const CELL: f32 = 0.25;
 const COLUMNS: usize = (WIDTH / CELL) as usize;
 const ROWS: usize = (DEPTH / CELL) as usize;
 const BODY: f32 = 0.17;
-const SEAT_GAP: f32 = 0.74;
+const SEAT_GAP: f32 = 1.0;
 
 #[derive(Clone, Copy)]
 pub struct Desk {
@@ -54,12 +54,12 @@ pub fn yaw_towards(from: Vec2, to: Vec2) -> f32 {
     delta.x.atan2(delta.y)
 }
 
-fn desk(x: f32, z: f32, yaw: f32, standing: bool) -> Desk {
-    Desk { pos: Vec2::new(x, z), yaw, standing }
+fn desk(x: f32, y: f32, yaw: f32) -> Desk {
+    Desk { pos: at(x, y), yaw, standing: false }
 }
 
 fn place(id: &'static str, label: &'static str, x: f32, z: f32, yaw: f32, seated: bool) -> Place {
-    Place { id, label, pos: Vec2::new(x, z), yaw, seated }
+    Place { id, label, pos: at(x, z), yaw, seated }
 }
 
 fn block(x: f32, z: f32, width: f32, depth: f32) -> Block {
@@ -76,145 +76,82 @@ impl Default for Layout {
 
 impl Layout {
     pub fn new() -> Self {
-        // Dunder Mifflin Scranton Branch (Suite 200) — 27 desks matching the cast order.
         let desks = vec![
-            // 0: Michael Scott — Regional Manager's Office
-            desk(2.8, 2.3, 0.0, false),
-            // 1–2: Reception (Pam Beesly, Erin Hannon)
-            desk(2.9, 13.5, 0.0, false),
-            desk(5.2, 14.5, FRAC_PI_2, false),
-            // 3–5: Accounting Nook behind Reception partition (Angela, Oscar, Kevin)
-            desk(2.1, 7.6, FRAC_PI_2, false),
-            desk(2.95, 7.6, -FRAC_PI_2, false),
-            desk(2.5, 9.8, 0.0, false),
-            // 6–9: Sales Pod 1 & 2 (Jim & Dwight facing each other; Stanley & Phyllis)
-            desk(8.6, 8.2, FRAC_PI_2, false),
-            desk(9.45, 8.2, -FRAC_PI_2, false),
-            desk(8.6, 10.4, FRAC_PI_2, false),
-            desk(9.45, 10.4, -FRAC_PI_2, false),
-            // 10–13: Sales Pod 3 (Andy & Karen) + QA/Supplier Relations (Creed & Meredith)
-            desk(13.2, 8.2, FRAC_PI_2, false),
-            desk(14.05, 8.2, -FRAC_PI_2, false),
-            desk(13.2, 10.4, FRAC_PI_2, false),
-            desk(14.05, 10.4, -FRAC_PI_2, false),
-            // 14–17: Corporate & Visiting Row (Jan, David Wallace, Robert California, Bob Vance)
-            desk(8.2, 15.2, 0.0, false),
-            desk(10.4, 15.2, 0.0, false),
-            desk(12.6, 15.2, 0.0, false),
-            desk(14.8, 15.2, 0.0, false),
-            // 18–23: The Annex (Kelly, Toby, Ryan, Gabe, Holly, Nellie)
-            desk(20.2, 2.2, 0.0, false),
-            desk(22.7, 2.2, 0.0, false),
-            desk(25.2, 2.2, 0.0, false),
-            desk(20.2, 6.6, PI, false),
-            desk(22.7, 6.6, PI, false),
-            desk(25.2, 6.6, PI, false),
-            // 24–26: Guest / Warehouse Bay (Carol, Darryl, Roy)
-            desk(19.6, 12.0, 0.0, false),
-            desk(22.4, 13.0, 0.0, true),
-            desk(25.4, 13.0, 0.0, true),
+            desk(103.0, 52.0, 0.0),
+            desk(52.0, 140.0, -FRAC_PI_2),
+            desk(356.0, 29.0, 0.0),
+            desk(43.0, 236.0, 0.0),
+            desk(76.0, 248.0, -FRAC_PI_2),
+            desk(43.0, 260.0, PI),
+            desk(140.0, 157.0, 0.0),
+            desk(151.0, 190.0, FRAC_PI_2),
+            desk(243.0, 190.0, -FRAC_PI_2),
+            desk(220.0, 190.0, FRAC_PI_2),
+            desk(232.0, 157.0, 0.0),
+            desk(393.0, 29.0, 0.0),
+            desk(242.0, 268.0, FRAC_PI_2),
+            desk(152.0, 268.0, FRAC_PI_2),
+            desk(431.0, 29.0, 0.0),
+            desk(469.0, 29.0, 0.0),
+            desk(356.0, 57.0, 0.0),
+            desk(393.0, 57.0, 0.0),
+            desk(610.0, 278.0, 0.0),
+            desk(620.0, 215.0, FRAC_PI_2),
+            desk(431.0, 57.0, 0.0),
+            desk(469.0, 57.0, 0.0),
+            desk(356.0, 85.0, 0.0),
+            desk(393.0, 85.0, 0.0),
+            desk(431.0, 85.0, 0.0),
+            desk(469.0, 85.0, 0.0),
+            desk(356.0, 111.0, 0.0),
         ];
 
         let places = vec![
-            place("michael_office", "Michael's office", 3.9, 3.8, PI, false),
-            place("dundie_shelf", "Dundie Awards shelf", 1.2, 1.4, -FRAC_PI_2, false),
-            place("conference_a", "Conference table, left", 7.1, 2.6, FRAC_PI_2, false),
-            place("conference_b", "Conference table, right", 11.2, 2.6, -FRAC_PI_2, false),
-            place("whiteboard", "Task whiteboard", 9.1, 1.15, 0.4, false),
-            place("coffee", "Coffee maker", 13.5, 1.35, PI, false),
-            place("microwave", "Kitchen microwave", 15.6, 1.35, PI, false),
-            place("fridge", "Kitchen fridge", 17.3, 1.45, PI, false),
-            place("kitchen_table", "Kitchen table", 15.2, 3.9, PI, false),
-            place("cooler", "Water cooler", 6.25, 6.2, -FRAC_PI_2, false),
-            place("bell", "Manager's door bell", 5.0, 5.7, PI, false),
-            place("reception", "Reception desk", 2.9, 14.45, PI, false),
-            place("entrance", "Front entrance", 0.95, 15.6, FRAC_PI_2, false),
-            place("waiting_sofa", "Waiting area sofa", 2.9, 16.0, 0.0, false),
-            place("accounting", "Accounting nook", 2.5, 8.65, 0.0, false),
-            place("sales_aisle", "Sales bullpen", 11.2, 9.3, 0.3, false),
-            place("jim_dwight", "Between Jim & Dwight", 9.0, 6.6, 0.0, false),
-            place("creed_corner", "QA corner", 15.4, 10.6, -FRAC_PI_2, false),
-            place("copier", "Copier / printer", 16.6, 13.1, PI, false),
-            place("notice", "Safety board", 1.05, 9.0, -FRAC_PI_2, false),
-            place("cabinets", "Filing cabinets", 1.12, 6.6, -FRAC_PI_2, false),
-            place("window", "Scranton window", 6.5, 1.1, PI, false),
-            place("plant", "Office fern", 6.2, 16.4, 0.0, false),
-            place("annex", "The Annex", 22.7, 4.4, 0.0, false),
-            place("vending", "Vending machines", 26.25, 4.5, FRAC_PI_2, false),
-            place("warehouse_pallet", "Paper box pallet", 21.2, 14.8, 0.0, false),
-            place("warehouse_rack", "Warehouse shelves", 25.8, 15.2, FRAC_PI_2, false),
-            place("pallet_jack", "Pallet jack", 20.6, 15.2, -FRAC_PI_2, false),
+            place("michael_office", "Michael's office", 130.0, 76.0, PI, false),
+            place("dundie_shelf", "Dundie Awards shelf", 138.0, 30.0, PI, false),
+            place("conference_a", "Conference table, left", 178.0, 48.0, FRAC_PI_2, false),
+            place("conference_b", "Conference table, right", 280.0, 48.0, -FRAC_PI_2, false),
+            place("whiteboard", "Task whiteboard", 276.0, 26.0, FRAC_PI_2, false),
+            place("coffee", "Coffee maker", 556.0, 34.0, PI, false),
+            place("microwave", "Kitchen microwave", 376.0, 152.0, PI, false),
+            place("fridge", "Kitchen fridge", 320.0, 160.0, PI, false),
+            place("kitchen_table", "Kitchen table", 408.0, 168.0, FRAC_PI_2, false),
+            place("cooler", "Water cooler", 282.0, 112.0, FRAC_PI_2, false),
+            place("bell", "Manager's door bell", 100.0, 112.0, PI, false),
+            place("reception", "Reception desk", 40.0, 116.0, 0.0, false),
+            place("entrance", "Front entrance", 28.0, 140.0, FRAC_PI_2, false),
+            place("waiting_sofa", "Waiting area sofa", 40.0, 82.0, -FRAC_PI_2, false),
+            place("accounting", "Accounting nook", 108.0, 286.0, 0.0, false),
+            place("sales_aisle", "Sales bullpen", 182.0, 190.0, 0.3, false),
+            place("jim_dwight", "Between Jim & Dwight", 116.0, 174.0, 0.0, false),
+            place("creed_corner", "QA corner", 284.0, 270.0, -FRAC_PI_2, false),
+            place("copier", "Copier / printer", 276.0, 236.0, FRAC_PI_2, false),
+            place("notice", "Safety board", 28.0, 190.0, -FRAC_PI_2, false),
+            place("cabinets", "Filing cabinets", 28.0, 210.0, -FRAC_PI_2, false),
+            place("window", "Scranton window", 96.0, 14.0, PI, false),
+            place("plant", "Office fern", 100.0, 212.0, FRAC_PI_2, false),
+            place("annex", "The Annex", 526.0, 190.0, FRAC_PI_2, false),
+            place("vending", "Vending machines", 578.0, 32.0, PI, false),
+            place("warehouse_pallet", "Paper box pallet", 320.0, 42.0, PI, false),
+            place("warehouse_rack", "Warehouse shelves", 320.0, 72.0, 0.0, false),
+            place("pallet_jack", "Pallet jack", 320.0, 108.0, 0.0, false),
         ];
 
-        let blocks = [
-            // Outer walls
-            block(0.0, DEPTH * 0.5, 0.4, DEPTH),
-            block(WIDTH * 0.5, 0.0, WIDTH, 0.4),
-            // Michael's office partitions (door gap x: 3.6..5.0)
-            block(1.8, 5.0, 3.6, 0.16),
-            block(5.4, 5.0, 0.8, 0.16),
-            block(5.8, 2.5, 0.16, 5.0),
-            // Conference room partitions (door gap x: 10.4..11.7)
-            block(8.1, 5.0, 4.6, 0.16),
-            block(12.05, 5.0, 0.7, 0.16),
-            block(12.4, 2.5, 0.16, 5.0),
-            // Annex / Kitchen dividing wall (hallway gap z: 4.1..5.8)
-            block(18.4, 2.05, 0.18, 4.1),
-            block(18.4, 7.3, 0.18, 3.0),
-            // Annex south half-wall (wide opening on right x: 25.0..27.8)
-            block(21.7, 8.8, 6.6, 0.18),
-            // Low divider between Accounting nook & Reception
-            block(2.9, 11.4, 3.4, 0.16),
-            // Desk 0: Michael Scott + corner plant & guest chairs
-            block(2.8, 2.3, 1.75, 0.8),
-            block(0.75, 0.75, 0.65, 0.65),
-            block(1.55, 3.65, 0.55, 0.55),
-            block(2.65, 3.65, 0.55, 0.55),
-            // Desk 1–2: Reception (Pam curved desk, Erin side desk, waiting sofa)
-            block(2.9, 13.5, 2.55, 0.8),
-            block(5.2, 14.5, 0.8, 1.5),
-            block(2.9, 16.9, 2.2, 0.8),
-            block(0.75, 17.1, 0.65, 0.65),
-            // Filing cabinets & water cooler
-            block(0.45, 6.6, 0.55, 1.9),
-            block(6.25, 5.45, 0.45, 0.45),
-            // Accounting pod (Angela, Oscar) + Kevin
-            block(2.525, 7.6, 1.62, 1.52),
-            block(2.5, 9.8, 1.52, 0.76),
-            // Sales pods (Jim/Dwight + Stanley/Phyllis, Andy/Karen + Creed/Meredith)
-            block(9.025, 9.3, 1.62, 3.72),
-            block(13.625, 9.3, 1.62, 3.72),
-            // Corporate / visitor row
-            block(8.2, 15.2, 1.5, 0.76),
-            block(10.4, 15.2, 1.5, 0.76),
-            block(12.6, 15.2, 1.5, 0.76),
-            block(14.8, 15.2, 1.5, 0.76),
-            // Conference room table
-            block(9.0, 2.6, 3.0, 1.1),
-            // Kitchen counter, fridge & small table
-            block(14.7, 0.5, 3.9, 0.78),
-            block(17.35, 0.55, 0.88, 0.82),
-            block(15.2, 3.0, 1.0, 1.0),
-            // Copier / printer + fern
-            block(16.6, 12.2, 1.05, 0.75),
-            block(6.2, 17.15, 0.65, 0.65),
-            // Annex desks & vending machines
-            block(20.2, 2.2, 1.5, 0.76),
-            block(22.7, 2.2, 1.5, 0.76),
-            block(25.2, 2.2, 1.5, 0.76),
-            block(20.2, 6.6, 1.5, 0.76),
-            block(22.7, 6.6, 1.5, 0.76),
-            block(25.2, 6.6, 1.5, 0.76),
-            block(27.3, 4.45, 0.72, 1.85),
-            // Warehouse bay: Carol, Darryl, Roy, racks & pallets
-            block(19.6, 12.0, 1.5, 0.76),
-            block(22.4, 13.0, 2.1, 0.78),
-            block(25.4, 13.0, 2.1, 0.78),
-            block(27.1, 15.2, 0.9, 3.0),
-            block(21.2, 16.4, 1.3, 1.15),
-            block(23.8, 16.4, 1.3, 1.15),
-            block(19.4, 15.3, 0.7, 1.0),
-        ];
+        let mut blocks: Vec<Block> = desks
+            .iter()
+            .map(|desk| {
+                let along_x = forward(desk.yaw).y.abs() > 0.5;
+                let (width, depth) = if along_x { (1.9, 0.8) } else { (0.8, 1.8) };
+                block(desk.pos.x, desk.pos.y, width, depth)
+            })
+            .collect();
+        blocks.extend(walls().iter().map(|wall| {
+            let center = (wall.from + wall.to) * 0.5;
+            let size = (wall.to - wall.from).abs().max(Vec2::splat(0.16));
+            block(center.x, center.y, size.x, size.y)
+        }));
+        blocks.extend(furniture().iter().filter(|item| item.footprint != Vec2::ZERO).map(|item| block(item.pos.x, item.pos.y, item.footprint.x, item.footprint.y)));
+        blocks.extend(solids().iter().filter(|solid| solid.blocks).map(|solid| Block { min: solid.min, max: solid.max }));
 
         let mut walkable = vec![true; COLUMNS * ROWS];
         for (index, cell) in walkable.iter_mut().enumerate() {

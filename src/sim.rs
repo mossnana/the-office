@@ -3,10 +3,10 @@ use crate::cast::Cast;
 use crate::layout::{Layout, Place, yaw_towards};
 use crate::pose::{Anim, Pose, Prop};
 use crate::rng::Rng;
-use glam::{Vec2, Vec3};
+use glam::Vec2;
 use std::f32::consts::{PI, TAU};
 
-const WALK_SPEED: f32 = 1.7;
+const WALK_SPEED: f32 = 2.6;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
@@ -46,7 +46,7 @@ pub struct Actor {
     pub pose: Pose,
     pub prop: Prop,
     pub bubble: Option<Bubble>,
-    pub head: Vec3,
+    pub head: Vec2,
     pub asking: bool,
     path: Vec<Vec2>,
     task: Option<Task>,
@@ -106,7 +106,7 @@ impl World {
                     pose: Pose::of(Anim::Stand, 0.0, seated),
                     prop: Prop::None,
                     bubble: None,
-                    head: Vec3::ZERO,
+                    head: Vec2::ZERO,
                     asking: false,
                     path: Vec::new(),
                     task: None,
